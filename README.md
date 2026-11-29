@@ -6,6 +6,7 @@ Apps That Matter is an independent product studio building AI-powered software. 
 
 - A product-first home page: OpenMarkdown is available now; Koonj and ATM Content Studio are marked as coming soon.
 - The Products page lists **OpenMarkdown by Apps That Matter**, **Koonj** and **ATM Content Studio**.
+- A Koonj product page (`/koonj/`) with a product tour, features, transparent recall, AI/MCP, security and FAQ sections, plus a separate download page (`/koonj/download/`) with koonj CLI install instructions and links to the [Koonj documentation](https://koonj-docs.appsthatmatter.uk). Koonj is still marked as coming soon.
 - A separate Client work page (`/work/`) with custom websites for **JazBooM & Melabagan Banquets**.
 - A Calendly booking pop-up for 30-minute calls, alongside email enquiries.
 - GitHub, LinkedIn, Facebook, and X social links.
@@ -45,6 +46,7 @@ Use the URL printed by Vite. The configured base path is `/` for the GitHub Page
 ```text
 src/
   App.tsx                      Page content, navigation, and interactions
+  KoonjPage.tsx                Koonj product and download pages (styles in koonj.css)
   index.css                    Site styles and responsive layouts
   components/
     Logo.tsx                   Shared logo asset rendering

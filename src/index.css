@@ -1621,7 +1621,6 @@ h3 {
 .atm-status-available { color: #35602a; background: #e6f1dd; border-color: #c9dfb8; }
 .atm-status-available .atm-status-dot { box-shadow: 0 0 0 3px #35602a26; }
 .atm-status-soon { color: #6b5800; background: #fff4bf; border-color: #f1df90; }
-.koonj-page .atm-status { margin-bottom: 18px; }
 .product-tile > .atm-status { margin-bottom: 14px; }
 .products-menu-soon { font-style: normal; color: #8a7400; }
 .page-intro { max-width: 620px; margin: 0 0 36px; color: var(--muted); font-size: 16px; line-height: 1.75; }

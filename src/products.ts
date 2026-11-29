@@ -3,6 +3,7 @@ export const productsUrl = `${base}products/`;
 export const studioUrl = `${productsUrl}atm-content-studio/`;
 export const openMarkdownUrl = `${base}openmarkdown/`;
 export const koonjUrl = `${base}koonj/`;
+export const koonjDownloadUrl = `${koonjUrl}download/`;
 export const workUrl = `${base}work/`;
 
 export const statusLabels = { available: 'Available now', soon: 'Coming soon' } as const;
@@ -24,7 +25,7 @@ export const products = [
     icon: `${koonjUrl}koonj-mark.svg`,
     status: 'soon',
     category: 'File lifecycle management',
-    summary: 'Catalog files, archive inactive data to Amazon S3, and recall it when your team needs it.',
+    summary: 'Catalog files across local, NAS and S3 storage, archive what’s cold, and recall it from the console, a file manager or an AI assistant.',
   },
   {
     id: 'studio',
