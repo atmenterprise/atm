@@ -6,7 +6,7 @@ import {
   Snowflake, Sparkles, Terminal, Thermometer, Users, Workflow, X,
 } from 'lucide-react';
 import { SiteFooter } from './components/SiteChrome';
-import LegalDialog from './components/LegalDialog';
+import { privacyUrl } from './legalUrls';
 import BookingDialog, { bookingUrl } from './components/BookingDialog';
 import { koonjDownloadUrl, koonjUrl } from './products';
 import './koonj.css';
@@ -571,7 +571,6 @@ const useCaseOptions = ['Evaluating Koonj', 'Personal or home lab', 'Team or bus
 function SubscribeForm({ onSubscribed }: { onSubscribed: (subscriber: Subscriber) => void }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle');
   const [error, setError] = useState('');
-  const [privacyOpen, setPrivacyOpen] = useState(false);
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -632,8 +631,7 @@ function SubscribeForm({ onSubscribed }: { onSubscribed: (subscriber: Subscriber
       </button>
       <p className="kj-form-error kj-field-wide" role="alert">{status === 'error' ? error : ''}</p>
     </form>
-    <p className="kj-form-note"><Lock size={13} aria-hidden="true"/><span>This list is for Koonj only. We won’t add you to updates about other Apps That Matter products or share your details. Read the <button type="button" onClick={() => setPrivacyOpen(true)}>privacy notice</button>.</span></p>
-    {privacyOpen && <LegalDialog section="privacy" onClose={() => setPrivacyOpen(false)}/>}
+    <p className="kj-form-note"><Lock size={13} aria-hidden="true"/><span>This list is for Koonj only. We won’t add you to updates about other Apps That Matter products or share your details. Read the <a href={privacyUrl} target="_blank" rel="noopener" aria-label="Privacy notice (opens in a new tab)">privacy notice</a>.</span></p>
   </div>;
 }
 

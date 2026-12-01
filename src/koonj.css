@@ -381,7 +381,7 @@
 .kj-page .kj-form-error:empty { display:none; }
 .kj-page .kj-form-note { display:flex; gap:8px; margin-top:18px; padding-top:16px; border-top:1px solid var(--line); font-size:12.5px; line-height:1.65; color:var(--muted); }
 .kj-form-note svg { flex:none; margin-top:3px; }
-.kj-form-note button { padding:0; border:0; background:none; color:#252620; font-weight:650; text-decoration:underline; text-underline-offset:3px; }
+.kj-form-note a { color:#252620; font-weight:650; text-decoration:underline; text-underline-offset:3px; }
 .kj-honeypot { position:absolute; left:-10000px; width:1px; height:1px; opacity:0; }
 .kj-page .kj-subscribed { display:flex; gap:9px; align-items:flex-start; margin-bottom:20px; padding:12px 14px; border:1px solid #c9dfb8; border-radius:10px; background:#e6f1dd; font-size:13.5px; line-height:1.6; color:#2c5222; }
 .kj-subscribed svg { flex:none; margin-top:2px; }

@@ -3,7 +3,8 @@ import { ArrowUpRight, CalendarDays, Facebook, Github, Linkedin, Menu, Twitter, 
 import BookingDialog, { bookingUrl } from './BookingDialog';
 import CookieConsent from './CookieConsent';
 import { analyticsConfigured } from '../analytics';
-import LegalDialog, { type LegalSection } from './LegalDialog';
+import LegalDialog from './LegalDialog';
+import { disclaimerUrl, privacyUrl } from '../legalUrls';
 import Logo from './Logo';
 import ProductsMenu from './ProductsMenu';
 import { productsUrl, workUrl } from '../products';
@@ -76,15 +77,15 @@ export function SiteHeader({ homePath = '', active = '', onBook }: {
 }
 
 export function SiteFooter({ homePath = '' }: { homePath?: string }) {
-  const [legalSection, setLegalSection] = useState<LegalSection | null>(null);
+  const [supportOpen, setSupportOpen] = useState(false);
   const [consentOpen, setConsentOpen] = useState(false);
 
   return <>
-    <footer className="container"><div className="footer-top"><a href={`${homePath}#hero`} aria-label="Apps That Matter home"><Logo variant="inline" size="md" /></a><p>Thoughtful technology.<br />For the things that matter.</p><div className="footer-social" role="navigation" aria-label="Social media"><a href="https://github.com/atmenterprise" target="_blank" rel="noreferrer" aria-label="Apps That Matter on GitHub" title="GitHub"><Github size={19} /></a><a href="https://www.linkedin.com/in/rishushrivastava/" target="_blank" rel="noreferrer" aria-label="Connect on LinkedIn" title="LinkedIn"><Linkedin size={19} /></a><a href="https://www.facebook.com/atmenterprisepvtltd/" target="_blank" rel="noreferrer" aria-label="Apps That Matter on Facebook" title="Facebook"><Facebook size={19} /></a><a href="https://www.twitter.com/EnterpriseAtm" target="_blank" rel="noreferrer" aria-label="Apps That Matter on X (Twitter)" title="X (Twitter)"><Twitter size={19} /></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Apps That Matter. All rights reserved.</span><div className="footer-legal" role="navigation" aria-label="Website information"><a href={productsUrl}>Products</a><span aria-hidden="true">·</span><a href={workUrl}>Client work</a><span aria-hidden="true">·</span><button type="button" aria-haspopup="dialog" onClick={() => setLegalSection('support')}>Support</button><span aria-hidden="true">·</span><button type="button" aria-haspopup="dialog" onClick={() => setLegalSection('disclaimer')}>Disclaimer</button><span aria-hidden="true">·</span><button type="button" aria-haspopup="dialog" onClick={() => setLegalSection('privacy')}>Privacy</button>{analyticsConfigured && <><span aria-hidden="true">·</span><button type="button" onClick={() => setConsentOpen(true)}>Cookie settings</button></>}</div><a href="#main" onClick={event => {
+    <footer className="container"><div className="footer-top"><a href={`${homePath}#hero`} aria-label="Apps That Matter home"><Logo variant="inline" size="md" /></a><p>Thoughtful technology.<br />For the things that matter.</p><div className="footer-social" role="navigation" aria-label="Social media"><a href="https://github.com/atmenterprise" target="_blank" rel="noreferrer" aria-label="Apps That Matter on GitHub" title="GitHub"><Github size={19} /></a><a href="https://www.linkedin.com/in/rishushrivastava/" target="_blank" rel="noreferrer" aria-label="Connect on LinkedIn" title="LinkedIn"><Linkedin size={19} /></a><a href="https://www.facebook.com/atmenterprisepvtltd/" target="_blank" rel="noreferrer" aria-label="Apps That Matter on Facebook" title="Facebook"><Facebook size={19} /></a><a href="https://www.twitter.com/EnterpriseAtm" target="_blank" rel="noreferrer" aria-label="Apps That Matter on X (Twitter)" title="X (Twitter)"><Twitter size={19} /></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Apps That Matter. All rights reserved.</span><div className="footer-legal" role="navigation" aria-label="Website information"><a href={productsUrl}>Products</a><span aria-hidden="true">·</span><a href={workUrl}>Client work</a><span aria-hidden="true">·</span><button type="button" aria-haspopup="dialog" onClick={() => setSupportOpen(true)}>Support</button><span aria-hidden="true">·</span><a href={disclaimerUrl}>Disclaimer</a><span aria-hidden="true">·</span><a href={privacyUrl}>Privacy</a>{analyticsConfigured && <><span aria-hidden="true">·</span><button type="button" onClick={() => setConsentOpen(true)}>Cookie settings</button></>}</div><a href="#main" onClick={event => {
       event.preventDefault();
       window.scrollTo({ top: 0 });
     }}>Back to top ↑</a></div></footer>
-    <CookieConsent open={consentOpen} setOpen={setConsentOpen} onPrivacy={() => setLegalSection('privacy')} />
-    {legalSection && <LegalDialog section={legalSection} onClose={() => setLegalSection(null)} />}
+    <CookieConsent open={consentOpen} setOpen={setConsentOpen} />
+    {supportOpen && <LegalDialog onClose={() => setSupportOpen(false)} />}
   </>;
 }

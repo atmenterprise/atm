@@ -5,6 +5,8 @@ import { ArrowRight, ArrowUpRight, Sparkles, Database, Code2, Check, Layers, Wor
 import { SiteFooter, SiteHeader } from './components/SiteChrome';
 import OpenMarkdown from './OpenMarkdown';
 import Koonj from './KoonjPage';
+import PrivacyPage from './PrivacyPage';
+import { privacyUrl } from './legalUrls';
 import BookingDialog, { bookingUrl } from './components/BookingDialog';
 
 const email = 'atmenterprise23@gmail.com';
@@ -151,7 +153,7 @@ function ClientWork() {
   );
 }
 
-type Page = 'home' | 'products' | 'studio' | 'work';
+type Page = 'home' | 'products' | 'studio' | 'work' | 'privacy';
 
 function SitePage({ page }: { page: Page }) {
   const isHome = page === 'home';
@@ -175,6 +177,7 @@ function SitePage({ page }: { page: Page }) {
     }}>Skip to content</a>
     <SiteHeader homePath={homePath} active={active} onBook={() => setBookingOpen(true)} />
     <main id="main" tabIndex={-1} className={isHome ? undefined : 'products-page'}>
+      {page === 'privacy' && <PrivacyPage />}
       {page === 'products' && (
         <div className="container section">
           <h1>Products</h1>
@@ -235,7 +238,7 @@ function SitePage({ page }: { page: Page }) {
 }
 
 export default function App({ path }: { path: string }) {
-  const page: Page = path === studioUrl ? 'studio' : path === productsUrl ? 'products' : path === workUrl ? 'work' : 'home';
+  const page: Page = path === studioUrl ? 'studio' : path === productsUrl ? 'products' : path === workUrl ? 'work' : path === privacyUrl ? 'privacy' : 'home';
 
   useLayoutEffect(() => {
     const id = window.location.hash.slice(1) === 'projects' ? 'products' : window.location.hash.slice(1);

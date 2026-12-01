@@ -10,7 +10,7 @@ Apps That Matter is an independent product studio building AI-powered software. 
 - A separate Client work page (`/work/`) with custom websites for **JazBooM & Melabagan Banquets**.
 - A Calendly booking pop-up for 30-minute calls, alongside email enquiries.
 - GitHub, LinkedIn, Facebook, and X social links.
-- Disclaimer and privacy dialogs.
+- A standalone privacy notice and disclaimer page (`/privacy/`).
 - Reusable ATM logo assets, favicons, and an Apple touch icon.
 
 ## Local development
@@ -47,11 +47,12 @@ Use the URL printed by Vite. The configured base path is `/` for the GitHub Page
 src/
   App.tsx                      Page content, navigation, and interactions
   KoonjPage.tsx                Koonj product and download pages (styles in koonj.css)
+  PrivacyPage.tsx              Website privacy notice and disclaimer
   index.css                    Site styles and responsive layouts
   components/
     Logo.tsx                   Shared logo asset rendering
     BookingDialog.tsx          Calendly scheduling dialog and booking URL
-    LegalDialog.tsx            Disclaimer and privacy content
+    LegalDialog.tsx            Support dialog
 public/
   atm-logo*                    Reusable logo variants
   favicon*                     Browser icons
@@ -70,7 +71,7 @@ Vite copies files from `public/` into the build output. Reference public assets 
 - **Brand assets:** update the relevant files in `public/`. The inline, square, and icon variants are selected by `src/components/Logo.tsx`.
 - **Scheduling:** update `bookingUrl` in `src/components/BookingDialog.tsx`. The current booking page is [Apps That Matter on Calendly](https://calendly.com/atmenterprise23/30min). The scheduler loads when a visitor opens the booking dialog; a direct link is available as a fallback.
 - **Contact and social links:** edit `src/App.tsx`.
-- **Privacy and disclaimer:** edit `src/components/LegalDialog.tsx` and keep the notice consistent with any changes to data collection or integrations.
+- **Privacy and disclaimer:** edit `src/PrivacyPage.tsx` and keep the notice consistent with any changes to data collection or integrations.
 - **Page title, description, and favicons:** edit `index.html`.
 
 ## Deployment

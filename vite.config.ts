@@ -16,6 +16,7 @@ export default defineConfig(() => {
           koonj: path.resolve(__dirname, 'koonj/index.html'),
           koonjDownload: path.resolve(__dirname, 'koonj/download/index.html'),
           work: path.resolve(__dirname, 'work/index.html'),
+          privacy: path.resolve(__dirname, 'privacy/index.html'),
         },
       },
     },
