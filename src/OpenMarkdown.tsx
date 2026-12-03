@@ -1,7 +1,8 @@
+import CoffeeLink from './components/CoffeeLink';
 import { SiteFooter } from './components/SiteChrome';
 import { useEffect, useId, useRef, useState } from 'react';
 import {
-  ArrowRight, ArrowUpRight, Bot, Check, Coffee, Copy, Download, Eye, FilePlus2, FolderOpen, Github, Laptop, Lock, Menu, Moon,
+  ArrowRight, ArrowUpRight, Bot, Check, Copy, Download, Eye, FilePlus2, FolderOpen, Github, Laptop, Lock, Menu, Moon,
   Navigation, Palette, Play, Plug, RefreshCw, Replace, ScanText, Share2, ShieldCheck, Sparkles, Sun, SunDim,
   Terminal, Type, Undo2, X, Zap,
 } from 'lucide-react';
@@ -11,7 +12,6 @@ const app = 'https://openmarkdown.appsthatmatter.uk/';
 const desktopSetup = app + '#open-local-files';
 const repo = 'https://github.com/atmenterprise/openMarkdown';
 const mcpPackage = '@appsthatmatter/openmarkdown-mcp';
-const supportUrl = 'https://buymeacoffee.com/atmenterpr4';
 const npmUrl = 'https://www.npmjs.com/package/' + mcpPackage;
 const assets = `${import.meta.env.BASE_URL}openmarkdown/`;
 
@@ -115,7 +115,7 @@ function OpenMarkdownHeader() {
       </nav>
       <div className="om-nav-actions">
         <a className="om-nav-icon" href={repo} aria-label="OpenMarkdown on GitHub" title="GitHub"><Github size={18}/></a>
-        <a className="om-support" href={supportUrl} target="_blank" rel="noreferrer"><Coffee size={17} aria-hidden="true"/> Support the project <span aria-hidden="true">↗</span></a>
+        <CoffeeLink className="om-support" />
         <a className="button om-nav-cta" href={app}>Open editor <ArrowUpRight size={16}/></a>
         <button type="button" className="om-menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="om-mobile-nav" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}>
           {menuOpen ? <X size={22}/> : <Menu size={22}/>}
@@ -124,7 +124,7 @@ function OpenMarkdownHeader() {
     </div>
     {menuOpen && <nav id="om-mobile-nav" className="om-mobile-nav" aria-label="OpenMarkdown mobile">
       {navLinks.map(([href, label]) => <a key={href} href={href} onClick={close}>{label}</a>)}
-      <a href={supportUrl} target="_blank" rel="noreferrer" onClick={close}><Coffee size={17} aria-hidden="true"/> Support the project ↗</a>
+      <CoffeeLink onClick={close} />
       <a href={repo} onClick={close}><Github size={17} aria-hidden="true"/> GitHub</a>
     </nav>}
   </header>;

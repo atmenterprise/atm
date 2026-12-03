@@ -23,7 +23,7 @@ export const products = [
     name: 'Koonj',
     url: koonjUrl,
     icon: `${koonjUrl}koonj-mark.svg`,
-    status: 'soon',
+    status: 'available',
     category: 'File lifecycle management',
     summary: 'Catalog files across local, NAS and S3 storage, archive what’s cold, and recall it from the console, a file manager or an AI assistant.',
   },

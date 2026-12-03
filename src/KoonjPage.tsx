@@ -1,3 +1,4 @@
+import CoffeeLink from './components/CoffeeLink';
 import { useEffect, useRef, useState } from 'react';
 import {
   Activity, Archive, ArchiveRestore, ArrowRight, ArrowUpRight, Bell, BookOpen, Bot, CalendarDays, Check, Cloud, Container, Copy,
@@ -74,6 +75,7 @@ function KoonjHeader({ page }: { page: Page }) {
       <nav className="kj-nav-links" aria-label="Koonj">
         {navLinks.map(([id, label]) => <a key={id} href={href(id)}>{label}</a>)}
         <a href={koonjDownloadUrl} aria-current={page === 'download' ? 'page' : undefined}>Download</a>
+        <CoffeeLink />
       </nav>
       <div className="kj-nav-actions">
         <a className="kj-nav-docs" href={docs} target="_blank" rel="noreferrer"><BookOpen size={16} aria-hidden="true"/> Docs <span aria-hidden="true">↗</span></a>
@@ -89,12 +91,13 @@ function KoonjHeader({ page }: { page: Page }) {
       {navLinks.map(([id, label]) => <a key={id} href={href(id)} onClick={close}>{label}</a>)}
       <a href={koonjDownloadUrl} onClick={close}><Download size={17} aria-hidden="true"/> Download</a>
       <a href={docs} target="_blank" rel="noreferrer" onClick={close}><BookOpen size={17} aria-hidden="true"/> Documentation ↗</a>
+      <CoffeeLink onClick={close} />
     </nav>}
   </header>;
 }
 
-function ComingSoon() {
-  return <span className="atm-status atm-status-soon"><span className="atm-status-dot" aria-hidden="true"/>Coming soon</span>;
+function AvailableNow() {
+  return <span className="atm-status atm-status-available"><span className="atm-status-dot" aria-hidden="true"/>Available now</span>;
 }
 
 /* ---------- Overview page ---------- */
@@ -321,7 +324,7 @@ function Overview({ onBook }: { onBook: () => void }) {
     <section className="container kj-hero" aria-labelledby="kj-headline">
       <div className="kj-hero-grid">
         <div>
-          <div className="kj-hero-tags"><ComingSoon/><span className="kj-badge"><Sparkles size={13} aria-hidden="true"/> Open source · Self-hosted</span></div>
+          <div className="kj-hero-tags"><AvailableNow/><span className="kj-badge"><Sparkles size={13} aria-hidden="true"/> Open source · Self-hosted</span></div>
           <h1 id="kj-headline">Archive cold files. <em>Bring them back the moment you need them.</em></h1>
           <p>Koonj catalogs every file across your local, NAS, SMB and S3 storage, moves what nobody is using to cheaper object storage, and recalls it on demand: from the console, from Windows Explorer or macOS Finder, or by asking your AI assistant.</p>
           <div className="kj-actions">
@@ -515,9 +518,9 @@ function Overview({ onBook }: { onBook: () => void }) {
 function FinalCta({ onBook, page }: { onBook: () => void; page: Page }) {
   return <section className="container kj-final" aria-labelledby="kj-final-heading">
     <div>
-      <ComingSoon/>
+      <AvailableNow/>
       <h2 id="kj-final-heading">Give your storage room to breathe.</h2>
-      <p>Koonj is getting ready for its first public release. Subscribe for free to get release notifications, product news and the installer, or book a call to talk through where your files live and how quickly you need them back.</p>
+      <p>Subscribe for free to get release notifications, product news and the installer, or book a call to talk through where your files live and how quickly you need them back.</p>
     </div>
     <div className="kj-final-actions">
       <a className="button" href={subscribeUrl}>Subscribe for updates <Mail size={17}/></a>
@@ -656,10 +659,9 @@ function DownloadPage() {
   return <>
     <section className="container kj-dl-hero" aria-labelledby="kj-dl-heading">
       <div className="kj-dl-intro">
-        <div className="kj-hero-tags"><ComingSoon/><span className="kj-badge"><PackageCheck size={13} aria-hidden="true"/> Verified releases</span></div>
+        <div className="kj-hero-tags"><AvailableNow/><span className="kj-badge"><PackageCheck size={13} aria-hidden="true"/> Verified releases</span></div>
         <h1 id="kj-dl-heading">Download <em>Koonj.</em></h1>
         <p>Install the complete Koonj stack on a laptop or a single server with the koonj CLI. It downloads a verified release, generates every password and starts each service with Docker Compose. You don’t edit a single configuration file.</p>
-        <p className="kj-dl-notice"><Bell size={15} aria-hidden="true"/><span>Koonj is getting ready for its first public release. The installer links go live with that release, and subscribers hear about it first.</span></p>
       </div>
 
       <div id="kj-subscribe" className="kj-dl-gate">

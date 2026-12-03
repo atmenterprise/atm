@@ -4,9 +4,9 @@ Apps That Matter is an independent product studio building AI-powered software. 
 
 ## What’s included
 
-- A product-first home page: OpenMarkdown is available now; Koonj and ATM Content Studio are marked as coming soon.
+- A product-first home page: Koonj and OpenMarkdown are available now. ATM Content Studio is coming soon.
 - The Products page lists **OpenMarkdown by Apps That Matter**, **Koonj** and **ATM Content Studio**.
-- A Koonj product page (`/koonj/`) with a product tour, features, transparent recall, AI/MCP, security and FAQ sections, plus a separate download page (`/koonj/download/`) with koonj CLI install instructions and links to the [Koonj documentation](https://koonj-docs.appsthatmatter.uk). Koonj is still marked as coming soon.
+- A Koonj product page (`/koonj/`) with a product tour, features, transparent recall, AI/MCP, security and FAQ sections, plus a separate download page (`/koonj/download/`) with koonj CLI install instructions and links to the [Koonj documentation](https://koonj-docs.appsthatmatter.uk).
 - A separate Client work page (`/work/`) with custom websites for **JazBooM & Melabagan Banquets**.
 - A Calendly booking pop-up for 30-minute calls, alongside email enquiries.
 - GitHub, LinkedIn, Facebook, and X social links.

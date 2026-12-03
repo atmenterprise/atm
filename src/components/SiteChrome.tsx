@@ -1,5 +1,7 @@
+import CoffeeLink from './CoffeeLink';
+import { SubscribeLink } from './Subscription';
 import { useState } from 'react';
-import { ArrowUpRight, CalendarDays, Facebook, Github, Linkedin, Menu, Twitter, X } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, CalendarDays, Facebook, Github, Linkedin, Menu, Twitter, X } from 'lucide-react';
 import BookingDialog, { bookingUrl } from './BookingDialog';
 import CookieConsent from './CookieConsent';
 import { analyticsConfigured } from '../analytics';
@@ -46,6 +48,7 @@ export function SiteHeader({ homePath = '', active = '', onBook }: {
               aria-current={isCurrent(href, active)}
             >{label}</a>
           ))}
+          <CoffeeLink />
         </nav>
         <div className="site-nav-actions">
         <SiteSearch onOpen={() => setMenuOpen(false)} />
@@ -69,6 +72,7 @@ export function SiteHeader({ homePath = '', active = '', onBook }: {
               {label}<ArrowUpRight size={16} />
             </a>
           ))}
+          <CoffeeLink onClick={() => setMenuOpen(false)} />
         </nav>
       )}
     </header>
@@ -81,10 +85,50 @@ export function SiteFooter({ homePath = '' }: { homePath?: string }) {
   const [consentOpen, setConsentOpen] = useState(false);
 
   return <>
-    <footer className="container"><div className="footer-top"><a href={`${homePath}#hero`} aria-label="Apps That Matter home"><Logo variant="inline" size="md" /></a><p>Thoughtful technology.<br />For the things that matter.</p><div className="footer-social" role="navigation" aria-label="Social media"><a href="https://github.com/atmenterprise" target="_blank" rel="noreferrer" aria-label="Apps That Matter on GitHub" title="GitHub"><Github size={19} /></a><a href="https://www.linkedin.com/in/rishushrivastava/" target="_blank" rel="noreferrer" aria-label="Connect on LinkedIn" title="LinkedIn"><Linkedin size={19} /></a><a href="https://www.facebook.com/atmenterprisepvtltd/" target="_blank" rel="noreferrer" aria-label="Apps That Matter on Facebook" title="Facebook"><Facebook size={19} /></a><a href="https://www.twitter.com/EnterpriseAtm" target="_blank" rel="noreferrer" aria-label="Apps That Matter on X (Twitter)" title="X (Twitter)"><Twitter size={19} /></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Apps That Matter. All rights reserved.</span><div className="footer-legal" role="navigation" aria-label="Website information"><a href={productsUrl}>Products</a><span aria-hidden="true">·</span><a href={workUrl}>Client work</a><span aria-hidden="true">·</span><button type="button" aria-haspopup="dialog" onClick={() => setSupportOpen(true)}>Support</button><span aria-hidden="true">·</span><a href={disclaimerUrl}>Disclaimer</a><span aria-hidden="true">·</span><a href={privacyUrl}>Privacy</a>{analyticsConfigured && <><span aria-hidden="true">·</span><button type="button" onClick={() => setConsentOpen(true)}>Cookie settings</button></>}</div><a href="#main" onClick={event => {
-      event.preventDefault();
-      window.scrollTo({ top: 0 });
-    }}>Back to top ↑</a></div></footer>
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <a href={`${homePath}#hero`} aria-label="Apps That Matter home"><Logo variant="inline" size="md" /></a>
+            <p>Thoughtful technology.<br />For the things that matter.</p>
+            <nav className="footer-social" aria-label="Social media">
+              <a href="https://github.com/atmenterprise" target="_blank" rel="noreferrer" aria-label="Apps That Matter on GitHub"><Github size={18} /></a>
+              <a href="https://www.linkedin.com/in/rishushrivastava/" target="_blank" rel="noreferrer" aria-label="Connect on LinkedIn"><Linkedin size={18} /></a>
+              <a href="https://www.facebook.com/atmenterprisepvtltd/" target="_blank" rel="noreferrer" aria-label="Apps That Matter on Facebook"><Facebook size={18} /></a>
+              <a href="https://www.twitter.com/EnterpriseAtm" target="_blank" rel="noreferrer" aria-label="Apps That Matter on X"><Twitter size={18} /></a>
+            </nav>
+          </div>
+          <nav className="footer-group" aria-labelledby="footer-explore">
+            <h2 className="eyebrow" id="footer-explore">Explore</h2>
+            <a href={productsUrl}>Products</a>
+            <a href={workUrl}>Client work</a>
+            <button type="button" aria-haspopup="dialog" onClick={() => setSupportOpen(true)}>Support</button>
+          </nav>
+          <nav className="footer-group" aria-labelledby="footer-connect">
+            <h2 className="eyebrow" id="footer-connect">Stay connected</h2>
+            <SubscribeLink />
+            <CoffeeLink className="button footer-coffee" />
+          </nav>
+          <section className="footer-group footer-blog" aria-labelledby="footer-blog-title">
+            <h2 className="eyebrow" id="footer-blog-title">Tech Spaghetti</h2>
+            <p>Apps That Matter writes about data and AI for Tech Spaghetti.</p>
+            <a className="text-link" href="https://tech-spaghetti.com/subscribe/" target="_blank" rel="noopener noreferrer">Subscribe to the blog <ArrowUpRight size={15} aria-hidden="true" /></a>
+          </section>
+        </div>
+        <div className="footer-bottom">
+          <small>© {new Date().getFullYear()} Apps That Matter. All rights reserved.</small>
+          <nav className="footer-legal" aria-label="Website information">
+            <a href={privacyUrl}>Privacy</a>
+            <a href={disclaimerUrl}>Disclaimer</a>
+            {analyticsConfigured && <button type="button" onClick={() => setConsentOpen(true)}>Cookie settings</button>}
+          </nav>
+          <a className="footer-back" href="#main" onClick={event => {
+            event.preventDefault();
+            window.scrollTo({ top: 0 });
+          }}>Back to top <ArrowUp size={14} aria-hidden="true" /></a>
+        </div>
+      </div>
+    </footer>
     <CookieConsent open={consentOpen} setOpen={setConsentOpen} />
     {supportOpen && <LegalDialog onClose={() => setSupportOpen(false)} />}
   </>;
