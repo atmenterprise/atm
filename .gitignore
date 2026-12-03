@@ -8,3 +8,5 @@ vendor
 /dist
 public/openmarkdown/.DS_Store
 public/.DS_Store
+public/koonj/.DS_Store
+.DS_Store
