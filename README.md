@@ -9,7 +9,7 @@ Apps That Matter is an independent product studio building AI-powered software. 
 - A Koonj product page (`/koonj/`) with a product tour, features, transparent recall, AI/MCP, security and FAQ sections, plus a separate download page (`/koonj/download/`) with koonj CLI install instructions and links to the [Koonj documentation](https://koonj-docs.appsthatmatter.uk).
 - A separate Client work page (`/work/`) with custom websites for **JazBooM & Melabagan Banquets**.
 - A Calendly booking pop-up for 30-minute calls, alongside email enquiries.
-- GitHub, LinkedIn, Facebook, and X social links.
+- GitHub, LinkedIn, and X social links.
 - A privacy notice (`/privacy/`) and a website disclaimer (`/disclaimer/`).
 - Reusable ATM logo assets, favicons, and an Apple touch icon.
 

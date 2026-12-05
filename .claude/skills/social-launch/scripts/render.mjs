@@ -8,7 +8,7 @@ import { basename, dirname, extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const presets = {
-  portrait: [1080, 1350], // LinkedIn, Facebook, Instagram, Threads feeds
+  portrait: [1080, 1350], // LinkedIn, Instagram, Threads feeds
   square: [1080, 1080], // works everywhere
   landscape: [1200, 675], // X, Bluesky, Mastodon
   link: [1200, 627], // link preview / Open Graph cards

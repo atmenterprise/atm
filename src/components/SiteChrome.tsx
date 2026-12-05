@@ -2,7 +2,7 @@ import { publicationUrl, SubstackLogo } from './Substack';
 import CoffeeLink from './CoffeeLink';
 import { SubscribeLink } from './Subscription';
 import { useState } from 'react';
-import { ArrowUp, ArrowUpRight, CalendarDays, Facebook, Github, Linkedin, Menu, Twitter, X } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, CalendarDays, Github, Linkedin, Menu, Twitter, X } from 'lucide-react';
 import BookingDialog, { bookingUrl } from './BookingDialog';
 import CookieConsent from './CookieConsent';
 import { analyticsConfigured } from '../analytics';
@@ -95,8 +95,7 @@ export function SiteFooter({ homePath = '' }: { homePath?: string }) {
             <nav className="footer-social" aria-label="Social media">
               <a href="https://github.com/atmenterprise" target="_blank" rel="noreferrer" aria-label="Apps That Matter on GitHub"><Github size={18} /></a>
               <a href="https://www.linkedin.com/in/rishushrivastava/" target="_blank" rel="noreferrer" aria-label="Connect on LinkedIn"><Linkedin size={18} /></a>
-              <a href="https://www.facebook.com/atmenterprisepvtltd/" target="_blank" rel="noreferrer" aria-label="Apps That Matter on Facebook"><Facebook size={18} /></a>
-              <a href="https://www.twitter.com/EnterpriseAtm" target="_blank" rel="noreferrer" aria-label="Apps That Matter on X"><Twitter size={18} /></a>
+              <a href="https://x.com/appsthatmater" target="_blank" rel="noreferrer" aria-label="Apps That Matter on X"><Twitter size={18} /></a>
             </nav>
           </div>
           <nav className="footer-group" aria-labelledby="footer-explore">

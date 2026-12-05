@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Github, Facebook, Twitter, Linkedin, ExternalLink, Clock, Copy, Check, ShieldAlert } from 'lucide-react';
+import { Mail, Github, Twitter, Linkedin, ExternalLink, Clock, Copy, Check, ShieldAlert } from 'lucide-react';
 
 export default function Contact() {
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
@@ -30,17 +30,9 @@ export default function Contact() {
       id: 'contact_social_github'
     },
     {
-      name: 'Facebook',
-      url: 'https://www.facebook.com/atmenterprisepvtltd/',
-      username: 'atmenterprisepvtltd',
-      icon: <Facebook className="h-5 w-5" />,
-      color: 'hover:text-[#1877f2] hover:bg-[#1877f2]/5 hover:border-[#1877f2]/30',
-      id: 'contact_social_facebook'
-    },
-    {
       name: 'X (Twitter)',
-      url: 'https://www.twitter.com/EnterpriseAtm',
-      username: 'EnterpriseAtm',
+      url: 'https://x.com/appsthatmater',
+      username: 'appsthatmater',
       icon: <Twitter className="h-5 w-5" />,
       color: 'hover:text-zinc-900 hover:bg-zinc-100 hover:border-zinc-300',
       id: 'contact_social_twitter'

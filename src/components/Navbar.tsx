@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers, Github, Linkedin, Facebook, Twitter } from 'lucide-react';
+import { Layers, Github, Linkedin, Twitter } from 'lucide-react';
 import Logo from './Logo';
 
 interface NavbarProps {
@@ -72,17 +72,7 @@ export default function Navbar({ onScrollTo, activeSection }: NavbarProps) {
               <Github className="h-4 w-4" />
             </a>
             <a
-              href="https://www.facebook.com/atmenterprisepvtltd"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full p-2 text-zinc-500 hover:bg-[#FFDE59]/10 hover:text-zinc-900 transition-colors"
-              title="Facebook"
-              id="header_facebook"
-            >
-              <Facebook className="h-4 w-4" />
-            </a>
-            <a
-              href="https://www.twitter.com/EnterpriseAtm"
+              href="https://x.com/appsthatmater"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full p-2 text-zinc-500 hover:bg-[#FFDE59]/10 hover:text-zinc-900 transition-colors"

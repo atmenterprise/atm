@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers, Github, Linkedin, Facebook, Twitter } from 'lucide-react';
+import { Layers, Github, Linkedin, Twitter } from 'lucide-react';
 import Logo from './Logo';
 
 interface FooterProps {
@@ -41,17 +41,7 @@ export default function Footer({ onScrollTo }: FooterProps) {
               <Github className="h-3.5 w-3.5" />
             </a>
             <a
-              href="https://www.facebook.com/atmenterprisepvtltd"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full p-2 bg-zinc-100 hover:bg-[#FFDE59]/20 text-zinc-650 hover:text-zinc-950 transition-colors"
-              title="Facebook"
-              id="footer_social_facebook"
-            >
-              <Facebook className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href="https://www.twitter.com/EnterpriseAtm"
+              href="https://x.com/appsthatmater"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full p-2 bg-zinc-100 hover:bg-[#FFDE59]/20 text-zinc-650 hover:text-zinc-950 transition-colors"

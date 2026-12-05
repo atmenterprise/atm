@@ -34,32 +34,6 @@ It's a first release, so feedback shapes what comes next. What would you write w
 - For more reach, take the 👉 link line out of the post and put it in the first comment instead: "Try it here 👉 https://www.appsthatmatter.uk/openmarkdown/".
 - If posting from the company page, change "I wanted" to "we wanted".
 
-## Facebook (Apps That Matter page)
-
-```text
-🎉 OpenMarkdown by Apps That Matter is here: the free Markdown editor your AI agent can work in.
-
-Highlight a paragraph, ask Claude Code, Codex or Cursor to improve it, and watch the change appear right in your document. No more copying and pasting into a chat window.
-
-🎯 Your agent sees exactly what you've highlighted
-↩️ Every change can be undone
-🔄 Local files stay in sync as your agent edits them
-📄 Export to PDF, Word, HTML and more
-🔒 Runs in your browser, so your documents stay on your device
-
-Free, open source, and no account needed.
-
-👉 Try it: https://www.appsthatmatter.uk/openmarkdown/
-
-What would you use it for? Tell us in the comments 👇
-
-#OpenMarkdown #AI #Markdown #OpenSource #AppsThatMatter
-```
-
-**Posting tips**
-- Attach `one-pager-portrait.png`. Facebook then shows the image instead of a link card, which takes up more of the feed.
-- If you'd rather show a link card, remove the image and let Facebook build a preview from the link. `one-pager-link.png` (1200×627) is ready to set as the page's preview image if you want.
-
 ## Image alt text
 
 ```text

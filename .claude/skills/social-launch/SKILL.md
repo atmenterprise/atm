@@ -1,6 +1,6 @@
 ---
 name: social-launch
-description: Write social media posts (LinkedIn, Facebook, X/Twitter, Instagram, Threads, Bluesky, Mastodon) and render a one-page promotional image for a product, release or announcement. Use when the user asks for a social post, launch announcement, release post, promo graphic, social card, or a "one-pager" image to share a product.
+description: Write social media posts (LinkedIn, X/Twitter, Instagram, Threads, Bluesky, Mastodon) and render a one-page promotional image for a product, release or announcement. Use when the user asks for a social post, launch announcement, release post, promo graphic, social card, or a "one-pager" image to share a product.
 ---
 
 # Social launch kit
@@ -27,7 +27,7 @@ Every claim in a post or image must come from a source you have read in this ses
 - **Links:** use the public URLs (site base is `https://www.appsthatmatter.uk/`). Get repo, app and package URLs from constants in the page source, not from memory.
 - **Visuals:** look for real screenshots first (for example `public/openmarkdown/images/editor.png`). Never mock up a product UI that does not exist.
 
-Ask the user only for what you cannot find: the angle (first release, new feature, milestone), the platforms, and who is posting (a person's profile or the company page). If they don't say, default to LinkedIn, Facebook and X, posted by the founder on LinkedIn and by the company elsewhere.
+Ask the user only for what you cannot find: the angle (first release, new feature, milestone), the platforms, and who is posting (a person's profile or the company page). If they don't say, default to LinkedIn and X, posted by the founder on LinkedIn and by the company elsewhere.
 
 ### Naming rule (legal)
 
@@ -42,7 +42,7 @@ Read `references/platforms.md` for each platform's limits, format and hashtag ha
 - **Concrete over vague.** Prefer "updates within half a second" to "blazing fast". Never use the words revolutionary, game-changing or seamless.
 - **Plain text only.** No platform renders Markdown, so `**bold**` shows up as literal asterisks. Use line breaks and emoji bullets instead.
 - **One call to action**, with one link. Say who it's for and what it costs (free, open source, no account) if that's true.
-- **Hashtags at the end:** 3 to 6 on LinkedIn, 2 to 5 on Facebook, 1 or 2 on X, 5 to 15 on Instagram.
+- **Hashtags at the end:** 3 to 6 on LinkedIn, 1 or 2 on X, 5 to 15 on Instagram.
 - **Check the length.** Count characters for any platform with a hard limit (X 280, Bluesky 300, Threads 500, Mastodon 500), for example with `node -e "console.log([...process.argv[1]].length)" "<text>"`. On X a URL always counts as 23 characters.
 
 Write `posts.md` with a heading per platform, each post in a ```` ```text ```` block, and below it a line or two of posting tips (attach the image or the demo video, put the link in the first comment on LinkedIn, the best image size for that platform).
@@ -63,7 +63,7 @@ Write `posts.md` with a heading per platform, each post in a ```` ```text ```` b
    ```bash
    node .claude/skills/social-launch/scripts/render.mjs <folder>/one-pager.html --sizes portrait,square,landscape
    ```
-   The presets are `portrait` 1080×1350 (best for LinkedIn, Facebook and Instagram feeds), `square` 1080×1080, `landscape` 1200×675 (X) and `link` 1200×627 (link previews). The template adapts its layout to each shape, so one HTML file serves every size. Output goes next to the HTML as `one-pager-<size>.png`.
+   The presets are `portrait` 1080×1350 (best for LinkedIn and Instagram feeds), `square` 1080×1080, `landscape` 1200×675 (X) and `link` 1200×627 (link previews). The template adapts its layout to each shape, so one HTML file serves every size. Output goes next to the HTML as `one-pager-<size>.png`.
 4. **Look at every PNG** with the Read tool before showing it to the user. Check that no text is clipped or overflowing, the headline is not orphaning a single word, the screenshot is visible, and the contrast is readable. Shorten the copy and render again until it's clean. Don't report an image you haven't viewed.
 
 ## 4. Hand over
