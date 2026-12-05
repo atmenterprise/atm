@@ -19,13 +19,14 @@ Limits change. Treat these as safe working values, not exact maximums.
   2–4. One feature or proof point per post. Attach the image or video to post 1 or 2.
   5. The call to action and link.
   Number the posts ("1/5") only if the thread has more than three posts.
+- **DEV:** Write a Markdown article with a descriptive title. Show developers how to use the release with a worked example drawn from the product documentation.
 - **Instagram:** the image carries the message, and the caption supports it. Open with the hook, then 3–5 short lines, then "Link in bio", then the hashtags.
 - **Threads and Bluesky:** conversational, like X but with more room. Avoid hashtag clutter.
 - **Mastodon:** a technical, open-source-friendly audience. Say if it's open source and what licence it uses, skip the hype, write CamelCase hashtags, and add alt text to images.
 
 ## Always
 
-- Plain text: no Markdown asterisks or headings.
+- Use plain text for social captions and Markdown for DEV articles.
 - Write alt text for every image (one sentence that describes what the image shows) and give it to the user with the posts.
 - Hashtags: CamelCase for multi-word tags (#OpenSource), and never more than the limit above.
 - Use at most one link per post, and only one call to action.

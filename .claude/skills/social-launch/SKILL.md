@@ -1,6 +1,6 @@
 ---
 name: social-launch
-description: Write social media posts (LinkedIn, X/Twitter, Instagram, Threads, Bluesky, Mastodon) and render a one-page promotional image for a product, release or announcement. Use when the user asks for a social post, launch announcement, release post, promo graphic, social card, or a "one-pager" image to share a product.
+description: Write social media posts (LinkedIn, X/Twitter, DEV, Instagram, Threads, Bluesky, Mastodon) and render a one-page promotional image for a product, release or announcement. Use when the user asks for a social post, launch announcement, release post, promo graphic, social card, or a "one-pager" image to share a product.
 ---
 
 # Social launch kit
@@ -27,7 +27,7 @@ Every claim in a post or image must come from a source you have read in this ses
 - **Links:** use the public URLs (site base is `https://www.appsthatmatter.uk/`). Get repo, app and package URLs from constants in the page source, not from memory.
 - **Visuals:** look for real screenshots first (for example `public/openmarkdown/images/editor.png`). Never mock up a product UI that does not exist.
 
-Ask the user only for what you cannot find: the angle (first release, new feature, milestone), the platforms, and who is posting (a person's profile or the company page). If they don't say, default to LinkedIn and X, posted by the founder on LinkedIn and by the company elsewhere.
+Ask the user only for what you cannot find: the angle (first release, new feature, milestone), the platforms, and who is posting (a person's profile or the company page). If they don't say, default to LinkedIn, X and DEV. Write for the founder on LinkedIn and DEV (https://dev.to/rishuatgithub) and for the company on X.
 
 ### Naming rule (legal)
 
@@ -40,7 +40,7 @@ Read `references/platforms.md` for each platform's limits, format and hashtag ha
 - **Hook first.** LinkedIn cuts the post off after about 210 characters ("…see more"), and other feeds cut off sooner. The first one or two lines must say what is new and why the reader should care. Don't open with "I'm excited to announce".
 - **One idea per line.** Short paragraphs, scannable lists, and at most one emoji per line to mark list items.
 - **Concrete over vague.** Prefer "updates within half a second" to "blazing fast". Never use the words revolutionary, game-changing or seamless.
-- **Plain text only.** No platform renders Markdown, so `**bold**` shows up as literal asterisks. Use line breaks and emoji bullets instead.
+- **Post format.** Use Markdown for DEV articles and plain text for social captions. Use line breaks and emoji bullets instead.
 - **One call to action**, with one link. Say who it's for and what it costs (free, open source, no account) if that's true.
 - **Hashtags at the end:** 3 to 6 on LinkedIn, 1 or 2 on X, 5 to 15 on Instagram.
 - **Check the length.** Count characters for any platform with a hard limit (X 280, Bluesky 300, Threads 500, Mastodon 500), for example with `node -e "console.log([...process.argv[1]].length)" "<text>"`. On X a URL always counts as 23 characters.

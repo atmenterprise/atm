@@ -1,4 +1,6 @@
 import { publicationUrl, SubstackLogo } from './Substack';
+import wordpressIcon from '../assets/wordpress.svg';
+import devIcon from '../assets/dev.svg';
 import CoffeeLink from './CoffeeLink';
 import { SubscribeLink } from './Subscription';
 import { useState } from 'react';
@@ -12,6 +14,8 @@ import Logo from './Logo';
 import ProductsMenu from './ProductsMenu';
 import { productsUrl, workUrl } from '../products';
 import SiteSearch from './SiteSearch';
+
+const wordpressUrl = 'https://tech-spaghetti.com/';
 
 const links = [
   ['#/products', 'Products'],
@@ -96,6 +100,9 @@ export function SiteFooter({ homePath = '' }: { homePath?: string }) {
               <a href="https://github.com/atmenterprise" target="_blank" rel="noreferrer" aria-label="Apps That Matter on GitHub"><Github size={18} /></a>
               <a href="https://www.linkedin.com/in/rishushrivastava/" target="_blank" rel="noreferrer" aria-label="Connect on LinkedIn"><Linkedin size={18} /></a>
               <a href="https://x.com/appsthatmater" target="_blank" rel="noreferrer" aria-label="Apps That Matter on X"><Twitter size={18} /></a>
+              <a href={wordpressUrl} target="_blank" rel="noreferrer" aria-label="Tech Spaghetti on WordPress"><img src={wordpressIcon} width="18" height="18" alt="" /></a>
+              <a href="https://dev.to/rishuatgithub" target="_blank" rel="noreferrer" aria-label="@rishuatgithub on DEV"><img src={devIcon} width="18" height="18" alt="" /></a>
+              <a href={publicationUrl} target="_blank" rel="noreferrer" aria-label="Apps That Matter on Substack"><SubstackLogo /></a>
             </nav>
           </div>
           <nav className="footer-group" aria-labelledby="footer-explore">
@@ -113,7 +120,7 @@ export function SiteFooter({ homePath = '' }: { homePath?: string }) {
             <h2 className="eyebrow" id="footer-blog-title">ATM on Substack</h2>
             <p>Product news and release notes from Apps That Matter.</p>
             <a className="text-link" href={publicationUrl}><SubstackLogo /> Read on Substack</a>
-            <small>Also writing for <a href="https://tech-spaghetti.com/">Tech Spaghetti</a>.</small>
+            <small>Also writing for <a href={wordpressUrl}>Tech Spaghetti</a>.</small>
           </section>
         </div>
         <div className="footer-bottom">

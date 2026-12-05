@@ -9,7 +9,7 @@ Apps That Matter is an independent product studio building AI-powered software. 
 - A Koonj product page (`/koonj/`) with a product tour, features, transparent recall, AI/MCP, security and FAQ sections, plus a separate download page (`/koonj/download/`) with koonj CLI install instructions and links to the [Koonj documentation](https://koonj-docs.appsthatmatter.uk).
 - A separate Client work page (`/work/`) with custom websites for **JazBooM & Melabagan Banquets**.
 - A Calendly booking pop-up for 30-minute calls, alongside email enquiries.
-- GitHub, LinkedIn, and X social links.
+- Footer links to GitHub, LinkedIn, X, WordPress (Tech Spaghetti), DEV, and Substack.
 - A privacy notice (`/privacy/`) and a website disclaimer (`/disclaimer/`).
 - Reusable ATM logo assets, favicons, and an Apple touch icon.
 
@@ -70,7 +70,7 @@ Vite copies files from `public/` into the build output. Reference public assets 
 - **Design:** edit `src/index.css`.
 - **Brand assets:** update the relevant files in `public/`. The inline, square, and icon variants are selected by `src/components/Logo.tsx`.
 - **Scheduling:** update `bookingUrl` in `src/components/BookingDialog.tsx`. The current booking page is [Apps That Matter on Calendly](https://calendly.com/atmenterprise23/30min). The scheduler loads when a visitor opens the booking dialog; a direct link is available as a fallback.
-- **Contact and social links:** edit `src/App.tsx`.
+- **Contact and social links:** edit `src/App.tsx` for contact information and `src/components/SiteChrome.tsx` for footer profiles.
 - **Privacy and disclaimer:** edit `src/LegalPage.tsx` and keep the privacy notice consistent with any changes to data collection or integrations.
 - **Page title, description, and favicons:** edit `index.html`.
 

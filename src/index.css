@@ -837,7 +837,7 @@ h3 {
 }
 .footer-brand p { margin: .75rem 0 1.25rem; color: var(--muted); line-height: 1.55; }
 .footer-social, .footer-legal, .footer-bottom, .footer-back { display: flex; align-items: center; }
-.footer-social { gap: .5rem; }
+.footer-social { flex-wrap: wrap; gap: .5rem; }
 .footer-social a {
   display: grid;
   place-items: center;
