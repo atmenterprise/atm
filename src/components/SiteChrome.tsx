@@ -1,3 +1,4 @@
+import { publicationUrl, SubstackLogo } from './Substack';
 import CoffeeLink from './CoffeeLink';
 import { SubscribeLink } from './Subscription';
 import { useState } from 'react';
@@ -110,9 +111,10 @@ export function SiteFooter({ homePath = '' }: { homePath?: string }) {
             <CoffeeLink className="button footer-coffee" />
           </nav>
           <section className="footer-group footer-blog" aria-labelledby="footer-blog-title">
-            <h2 className="eyebrow" id="footer-blog-title">Tech Spaghetti</h2>
-            <p>Apps That Matter writes about data and AI for Tech Spaghetti.</p>
-            <a className="text-link" href="https://tech-spaghetti.com/subscribe/" target="_blank" rel="noopener noreferrer">Subscribe to the blog <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <h2 className="eyebrow" id="footer-blog-title">ATM on Substack</h2>
+            <p>Product news and release notes from Apps That Matter.</p>
+            <a className="text-link" href={publicationUrl}><SubstackLogo /> Read on Substack</a>
+            <small>Also writing for <a href="https://tech-spaghetti.com/">Tech Spaghetti</a>.</small>
           </section>
         </div>
         <div className="footer-bottom">

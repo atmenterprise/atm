@@ -851,6 +851,8 @@ h3 {
 .footer-group h2 { text-transform: uppercase; font-size: .75rem; margin: 0 0 .6rem; }
 .footer-group > :is(a, button):not(.button) { padding-block: .45rem; font-size: .875rem; }
 .footer-blog p { max-width: 28ch; color: var(--muted); font-size: .9375rem; line-height: 1.55; }
+.footer-blog small { color: var(--muted); }
+.footer-blog small a { text-decoration: underline; }
 .footer-group .footer-coffee {
   gap: .45rem;
   margin-top: .35rem;
@@ -1816,7 +1818,4 @@ h3 {
 .subscription-close { position: absolute; right: .75rem; top: .75rem; padding: .5rem; }
 .atm-subscription h2 { margin-right: 1rem; font-size: 1.8rem; line-height: 1.15; }
 .atm-subscription p { margin: 1rem 0; }
-.atm-subscription form, .atm-subscription label { display: grid; gap: .4rem; }
-.atm-subscription form { gap: 1rem; }
-.atm-subscription input, .atm-subscription select { width: 100%; padding: .6rem; border: 1px solid #aaa; border-radius: .4rem; font-size: 1rem; }
 .atm-subscription small a { text-decoration: underline; }
