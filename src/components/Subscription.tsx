@@ -1,11 +1,13 @@
-import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { publicationUrl, SubstackLogo } from './Substack';
+import { products } from '../products';
 import { privacyUrl } from '../legalUrls';
 
 const OpenSubscription = createContext<() => void>(() => {});
 const seenKey = 'atm-subscription-prompt-seen';
 const subscribedKey = 'atm-product-updates-subscribed';
+const endpoint = 'https://formspree.io/f/mvkrprkl';
 
 export function SubscribeLink({ onSelect }: { onSelect?: () => void }) {
   const open = useContext(OpenSubscription);
@@ -18,6 +20,7 @@ export function SubscribeLink({ onSelect }: { onSelect?: () => void }) {
 
 export function SubscriptionProvider({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
 
   function open() {
     if (dialog.current?.open) return;
@@ -28,6 +31,7 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let subscribed = false;
     try { subscribed = !!localStorage.getItem(subscribedKey); } catch { /* Storage is optional. */ }
+    if (subscribed) setStatus('success');
     if (window.location.hash === '#atm-subscribe') { open(); return; }
     if (subscribed) return;
     try { if (sessionStorage.getItem(seenKey)) return; } catch { /* Storage is optional. */ }
@@ -40,14 +44,41 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
     return () => window.clearInterval(timer);
   }, []);
 
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === 'sending') return;
+    const body = new FormData(event.currentTarget);
+    setStatus('sending');
+    try {
+      const response = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body });
+      if (!response.ok) throw new Error('Subscription failed');
+      setStatus('success');
+      try { localStorage.setItem(subscribedKey, '1'); } catch { /* Storage is optional. */ }
+    } catch { setStatus('error'); }
+  }
+
   return <OpenSubscription.Provider value={open}>
     {children}
     <dialog ref={dialog} id="atm-subscribe" className="atm-subscription" aria-labelledby="atm-subscribe-title">
       <button className="subscription-close" type="button" onClick={() => dialog.current?.close()} aria-label="Close subscription form"><X size={20}/></button>
       <h2 id="atm-subscribe-title">Subscribe to Apps That Matter</h2>
-      <p>Get product news and release notes by email. When you subscribe, Substack automatically adds your email address to the Apps That Matter subscriber list. You can unsubscribe from any newsletter email.</p>
-      <a className="button" href={`${publicationUrl}/subscribe`}><SubstackLogo /> Continue to Substack</a>
-      <p><small><a href={privacyUrl}>Privacy notice</a></small></p>
+      {status === 'success' ? <p role="status">You’re subscribed. Look out for product updates from Apps That Matter in your inbox.</p> : <>
+        <p>Get email updates when we launch a product or release new features.</p>
+        <form action={endpoint} method="post" onSubmit={submit}>
+          <label>Email address<input name="email" type="email" autoComplete="email" required /></label>
+          <label>Name (optional)<input name="name" autoComplete="name" /></label>
+          <label>Product interested in<select name="product interested in" defaultValue="All products">
+            <option>All products</option>
+            {products.map(product => <option key={product.id}>{product.name}</option>)}
+          </select></label>
+          <small>By subscribing, you agree to receive Apps That Matter product emails. You can unsubscribe at any time. <a href={privacyUrl}>Privacy notice</a></small>
+          {status === 'error' && <p role="alert">We couldn’t save your subscription. Please try again.</p>}
+          <button className="button" disabled={status === 'sending'}>{status === 'sending' ? 'Subscribing…' : 'Subscribe to product updates'}</button>
+        </form>
+      </>}
+      <a className="text-link subscription-newsletter" href={`${publicationUrl}/subscribe`}>
+        <SubstackLogo /> Subscribe to the Substack newsletter
+      </a>
     </dialog>
   </OpenSubscription.Provider>;
 }
