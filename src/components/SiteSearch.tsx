@@ -1,5 +1,8 @@
-import { useRef, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronRight, Search } from 'lucide-react';
+import { Button } from './ui/button';
+import { Dialog, DialogContent, DialogTitle } from './ui/dialog';
+import { Tooltip } from './ui/tooltip';
 import { koonjDownloadUrl, koonjUrl, openMarkdownUrl, productsUrl } from '../products';
 
 const home = import.meta.env.BASE_URL;
@@ -14,8 +17,7 @@ const entries = [
 ];
 
 export default function SiteSearch({ onOpen }: { onOpen: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const input = useRef<HTMLInputElement>(null);
+  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const terms = query.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
   const results = entries.filter(({ title, description, keywords }) => {
@@ -25,29 +27,49 @@ export default function SiteSearch({ onOpen }: { onOpen: () => void }) {
 
   return (
     <>
-      <button type="button" className="site-search-trigger" aria-haspopup="dialog" onClick={() => {
-        onOpen();
-        dialog.current?.showModal();
-        input.current?.focus();
-      }}>
-        <Search size={19} aria-hidden="true" />
-        <span>Search</span>
-      </button>
-      <dialog ref={dialog} className="site-search-dialog" aria-labelledby="site-search-title">
-        <div className="site-search-heading">
-          <h2 id="site-search-title">Search the site</h2>
-          <button type="button" aria-label="Close search" onClick={() => dialog.current?.close()}><X size={21} /></button>
-        </div>
-        <input ref={input} type="search" aria-label="Search products and pages" placeholder="Search products and pages" value={query} onChange={event => setQuery(event.target.value)} />
-        <p className="site-search-status" role="status">{terms.length ? `${results.length} ${results.length === 1 ? 'result' : 'results'}` : 'Browse products and pages'}</p>
-        {results.length ? (
-          <ul>
-            {results.map(({ title, url, description }) => (
-              <li key={url}><a href={url} onClick={() => dialog.current?.close()}><strong>{title}</strong><span>{description}</span></a></li>
-            ))}
-          </ul>
-        ) : <p>Try a product name or a topic like Markdown, archiving, or contact.</p>}
-      </dialog>
+      <Tooltip content="Search" side="bottom">
+        <Button type="button" variant="ghost" size="icon" aria-haspopup="dialog" onClick={() => { onOpen(); setOpen(true); }}>
+          <Search aria-hidden="true" />
+          <span className="sr-only">Search</span>
+        </Button>
+      </Tooltip>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent closeLabel="Close search" aria-describedby={undefined} className="top-[10vh] max-h-[80dvh] max-w-2xl translate-y-0">
+          <div className="border-b border-hairline px-6 pb-4 pt-6">
+            <DialogTitle className="text-sm font-medium tracking-normal text-faint">Search the site</DialogTitle>
+            <label className="mt-3 flex items-center gap-3">
+              <Search size={22} className="shrink-0 text-faint" aria-hidden="true" />
+              <input
+                type="search"
+                autoFocus
+                aria-label="Search products and pages"
+                placeholder="Search products and pages"
+                value={query}
+                onChange={event => setQuery(event.target.value)}
+                className="w-full border-0 bg-transparent p-0 font-display text-2xl font-semibold tracking-[-.02em] text-ink outline-none placeholder:text-[#c7c7cc] [&::-webkit-search-cancel-button]:appearance-none"
+              />
+            </label>
+          </div>
+          <div className="overflow-y-auto px-3 pb-4 pt-3">
+            <p className="m-0 px-3 pb-2 text-xs font-medium text-faint" role="status">{terms.length ? `${results.length} ${results.length === 1 ? 'result' : 'results'}` : 'Browse products and pages'}</p>
+            {results.length ? (
+              <ul className="m-0 grid list-none gap-0.5 p-0">
+                {results.map(({ title, url, description }) => (
+                  <li key={url}>
+                    <a href={url} onClick={() => setOpen(false)} className="group flex items-center gap-4 rounded-xl px-3 py-3 transition-colors hover:bg-surface focus-visible:bg-surface">
+                      <span className="grid min-w-0 flex-1 gap-0.5">
+                        <strong className="text-[15px] font-semibold text-ink">{title}</strong>
+                        <span className="text-[13px] leading-snug text-muted">{description}</span>
+                      </span>
+                      <ChevronRight size={16} className="shrink-0 text-faint transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="m-0 px-3 py-6 text-[15px] text-muted">Try a product name or a topic like Markdown, archiving, or contact.</p>}
+          </div>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

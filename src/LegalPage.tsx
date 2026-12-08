@@ -41,32 +41,34 @@ export default function LegalPage({ kind }: { kind: LegalDocument }) {
   const isPrivacy = kind === 'privacy';
   const subject = isPrivacy ? 'Privacy enquiry' : 'Website disclaimer enquiry';
 
+  const link = 'text-action underline-offset-2 hover:underline';
+
   return (
-    <article id={kind} className="container section policy-page" aria-labelledby="policy-title">
-      <header className="policy-header">
-        <h1 id="policy-title">{notice.title}</h1>
-        <p className="policy-date">Last reviewed <time dateTime={notice.reviewed.date}>{notice.reviewed.label}</time></p>
-        <p>{notice.summary}</p>
+    <article id={kind} className="mx-auto w-full max-w-[760px] px-5 py-20 md:px-6 md:py-28" aria-labelledby="policy-title">
+      <header className="border-b border-hairline pb-10">
+        <h1 id="policy-title" className="m-0 font-display text-[44px] font-semibold leading-tight tracking-[-.035em] md:text-[60px]">{notice.title}</h1>
+        <p className="m-0 mt-3 text-sm text-faint">Last reviewed <time dateTime={notice.reviewed.date}>{notice.reviewed.label}</time></p>
+        <p className="m-0 mt-6 text-xl leading-relaxed text-muted">{notice.summary}</p>
       </header>
-      <nav className="policy-contents" aria-labelledby="policy-contents-heading">
-        <h2 id="policy-contents-heading">Contents</h2>
-        <ol>
+      <nav className="my-10 rounded-[22px] bg-surface p-6 md:p-8" aria-labelledby="policy-contents-heading">
+        <h2 id="policy-contents-heading" className="m-0 text-xs font-semibold tracking-[.12em] text-faint">CONTENTS</h2>
+        <ol className="m-0 mt-4 grid gap-x-8 gap-y-2 p-0 pl-5 text-[15px] marker:text-faint sm:grid-cols-2">
           {notice.sections.map(([id, title]) => (
-            <li key={id}><a href={`#${id}`}>{title}</a></li>
+            <li key={id}><a className={link} href={`#${id}`}>{title}</a></li>
           ))}
-          <li><a href="#legal-contact">Contact</a></li>
+          <li><a className={link} href="#legal-contact">Contact</a></li>
         </ol>
       </nav>
       {notice.sections.map(([id, title, text], index) => (
-        <section id={id} key={id} className="policy-section">
-          <h2>{index + 1}. {title}</h2>
-          <p>{text}</p>
+        <section id={id} key={id} className="border-b border-hairline py-8 last:border-0">
+          <h2 className="m-0 font-display text-2xl font-semibold tracking-[-.02em]"><span className="mr-2 text-faint">{index + 1}.</span>{title}</h2>
+          <p className="m-0 mt-3 text-[17px] leading-relaxed text-ink/80">{text}</p>
         </section>
       ))}
-      <section id="legal-contact" className="policy-section">
-        <h2>{notice.sections.length + 1}. Contact</h2>
-        <p>Email <a href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`}>{contactEmail}</a> {isPrivacy ? 'with privacy questions or requests' : 'with questions about this disclaimer'}.</p>
-        {isPrivacy && <p>For provider details, read <a href="https://substack.com/privacy">Substack’s privacy policy</a>, <a href="https://calendly.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">Calendly’s privacy notice</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a>.</p>}
+      <section id="legal-contact" className="mt-4 rounded-[22px] bg-surface p-6 md:p-8">
+        <h2 className="m-0 font-display text-2xl font-semibold tracking-[-.02em]"><span className="mr-2 text-faint">{notice.sections.length + 1}.</span>Contact</h2>
+        <p className="m-0 mt-3 text-[17px] leading-relaxed text-ink/80">Email <a className={link} href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`}>{contactEmail}</a> {isPrivacy ? 'with privacy questions or requests' : 'with questions about this disclaimer'}.</p>
+        {isPrivacy && <p className="m-0 mt-3 text-[17px] leading-relaxed text-ink/80">For provider details, read <a className={link} href="https://substack.com/privacy">Substack’s privacy policy</a>, <a className={link} href="https://calendly.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">Calendly’s privacy notice</a> and <a className={link} href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a>.</p>}
       </section>
     </article>
   );

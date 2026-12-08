@@ -1,10 +1,14 @@
 import CoffeeLink from './components/CoffeeLink';
+import ProductNav, { ProductBrand, productNavLink, productNavMobileLink } from './components/ProductNav';
+import { Button } from './components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
+import { Tooltip } from './components/ui/tooltip';
 import { SiteFooter } from './components/SiteChrome';
 import { useEffect, useId, useRef, useState } from 'react';
 import {
-  ArrowRight, ArrowUpRight, Bot, Check, Copy, Download, Eye, FilePlus2, FolderOpen, Github, Laptop, Lock, Menu, Moon,
+  ArrowRight, ArrowUpRight, Bot, Check, Copy, Download, Eye, FilePlus2, FolderOpen, Github, Laptop, Lock, Moon,
   Navigation, Palette, Play, Plug, RefreshCw, Replace, ScanText, Share2, ShieldCheck, Sparkles, Sun, SunDim,
-  Terminal, Type, Undo2, X, Zap,
+  Terminal, Type, Undo2, Zap,
 } from 'lucide-react';
 import './openmarkdown.css';
 
@@ -101,33 +105,26 @@ const themes = [
 ] as const;
 
 function OpenMarkdownHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const close = () => setMenuOpen(false);
-
-  return <header className="om-nav">
-    <div className="container om-nav-inner">
-      <a className="om-nav-brand" href="#om-content" onClick={close} aria-label="OpenMarkdown by Apps That Matter">
-        <img src={`${assets}images/openmarkdown-logo.svg`} width="36" height="36" alt=""/>
-        <span>open<span className="om-nav-light">Markdown</span><small>BY APPS THAT MATTER</small></span>
-      </a>
-      <nav className="om-nav-links" aria-label="OpenMarkdown">
-        {navLinks.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
-      </nav>
-      <div className="om-nav-actions">
-        <a className="om-nav-icon" href={repo} aria-label="OpenMarkdown on GitHub" title="GitHub"><Github size={18}/></a>
-        <CoffeeLink className="om-support" />
-        <a className="button om-nav-cta" href={app}>Open editor <ArrowUpRight size={16}/></a>
-        <button type="button" className="om-menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="om-mobile-nav" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}>
-          {menuOpen ? <X size={22}/> : <Menu size={22}/>}
-        </button>
-      </div>
-    </div>
-    {menuOpen && <nav id="om-mobile-nav" className="om-mobile-nav" aria-label="OpenMarkdown mobile">
-      {navLinks.map(([href, label]) => <a key={href} href={href} onClick={close}>{label}</a>)}
-      <CoffeeLink onClick={close} />
-      <a href={repo} onClick={close}><Github size={17} aria-hidden="true"/> GitHub</a>
-    </nav>}
-  </header>;
+  return <ProductNav
+    brand={<ProductBrand logo={`${assets}images/openmarkdown-logo.svg`} name={<>open<span className="font-normal">Markdown</span></>} tagline="BY APPS THAT MATTER"/>}
+    brandHref="#om-content"
+    brandLabel="OpenMarkdown by Apps That Matter"
+    label="OpenMarkdown"
+    mobileLabel="OpenMarkdown mobile"
+    links={navLinks.map(([href, label]) => <a key={href} className={productNavLink} href={href}>{label}</a>)}
+    actions={<>
+      <Tooltip content="GitHub" side="bottom">
+        <Button asChild variant="ghost" size="icon" className="hidden sm:inline-flex"><a href={repo} aria-label="OpenMarkdown on GitHub"><Github aria-hidden="true"/></a></Button>
+      </Tooltip>
+      <CoffeeLink className={`${productNavLink} hidden lg:inline`}/>
+      <Button asChild size="sm"><a href={app}>Open editor <ArrowUpRight aria-hidden="true"/></a></Button>
+    </>}
+    mobileLinks={close => <>
+      {navLinks.map(([href, label]) => <a key={href} className={productNavMobileLink} href={href} onClick={close}>{label}</a>)}
+      <CoffeeLink className={productNavMobileLink} onClick={close}/>
+      <a className={productNavMobileLink} href={repo} onClick={close}><Github aria-hidden="true"/> GitHub</a>
+    </>}
+  />;
 }
 
 function AgentTerminal() {
@@ -149,13 +146,13 @@ function ToolExplorer() {
   const tool = tools.find(item => item.id === toolId) ?? tools[0];
   const Icon = tool.icon;
 
-  return <div className="om-explorer">
-    <div className="om-explorer-tabs" role="group" aria-label="Agent tools">
-      {tools.map(({ id, label, icon: TabIcon }) => <button type="button" key={id} aria-pressed={id === toolId} onClick={() => setToolId(id)}>
-        <TabIcon size={17} aria-hidden="true"/> {label}
-      </button>)}
+  return <Tabs className="om-explorer" value={toolId} onValueChange={value => setToolId(value as typeof toolId)}>
+    <div className="om-explorer-tabs">
+      <TabsList tone="dark" aria-label="Agent tools">
+        {tools.map(({ id, label, icon: TabIcon }) => <TabsTrigger tone="dark" key={id} value={id}><TabIcon aria-hidden="true"/> {label}</TabsTrigger>)}
+      </TabsList>
     </div>
-    <div className="om-explorer-panel" aria-live="polite">
+    <TabsContent value={tool.id} className="om-explorer-panel">
       <div className="om-explorer-say">
         <span className="om-kicker">You ask your agent</span>
         <p className="om-quote">“{tool.ask}”</p>
@@ -167,8 +164,8 @@ function ToolExplorer() {
         <code><b>⏺</b> openmarkdown · {tool.log[0]}</code>
         <code className="om-t-dim">⎿ {tool.log[1]}</code>
       </div>
-    </div>
-  </div>;
+    </TabsContent>
+  </Tabs>;
 }
 
 function SetupCommands() {
@@ -176,18 +173,18 @@ function SetupCommands() {
   const [copied, setCopied] = useState(false);
   const client = clients.find(item => item.id === clientId) ?? clients[0];
 
-  return <div className="om-code">
-    <div className="om-code-tabs" role="group" aria-label="Choose your agent">
-      {clients.map(({ id, name }) => <button type="button" key={id} aria-pressed={id === clientId} onClick={() => { setClientId(id); setCopied(false); }}>{name}</button>)}
-    </div>
-    <div className="om-code-body">
+  return <Tabs className="om-code" value={clientId} onValueChange={value => { setClientId(value as typeof clientId); setCopied(false); }}>
+    <TabsList className="om-code-tabs" aria-label="Choose your agent">
+      {clients.map(({ id, name }) => <TabsTrigger key={id} value={id} className="px-3 py-1.5 text-xs">{name}</TabsTrigger>)}
+    </TabsList>
+    <TabsContent value={client.id} className="om-code-body">
       <pre><code>{client.code}</code></pre>
       <button type="button" className="om-copy" aria-label={`Copy the ${client.name} setup command`} onClick={() => {
         void navigator.clipboard?.writeText(client.code).then(() => setCopied(true), () => setCopied(false));
       }}>{copied ? <Check size={15} aria-hidden="true"/> : <Copy size={15} aria-hidden="true"/>}<span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span></button>
-    </div>
+    </TabsContent>
     {clientId === 'cursor' && <p className="om-code-note">Add this to your client’s <code>mcp.json</code>.</p>}
-  </div>;
+  </Tabs>;
 }
 
 function ThemePreview() {
@@ -195,7 +192,7 @@ function ThemePreview() {
   const [themeId, setThemeId] = useState<(typeof themes)[number]['id']>('light');
   const selected = themes.find(theme => theme.id === themeId) ?? themes[0];
 
-  return <section className="container section om-theme-section" aria-labelledby="om-theme-heading">
+  return <section className="om-wrap om-section om-theme-section" aria-labelledby="om-theme-heading">
     <div>
       <span className="om-eyebrow">Made for reading too</span>
       <h2 id="om-theme-heading">Pick the mood. Keep the focus.</h2>
@@ -296,21 +293,21 @@ function DemoVideo() {
 
 export default function OpenMarkdown() {
   return <div className="om-page">
-    <a className="skip-link" href="#om-content" onClick={(event) => {
+    <a className="om-skip" href="#om-content" onClick={(event) => {
       event.preventDefault();
       document.getElementById('om-content')?.focus();
     }}>Skip to content</a>
     <OpenMarkdownHeader/>
     <main id="om-content" tabIndex={-1}>
-      <section className="container om-hero">
+      <section className="om-wrap om-hero">
         <div className="om-hero-grid">
           <div>
             <span className="om-badge"><Sparkles size={13} aria-hidden="true"/> New: agent bridge and live file sync</span>
             <h1>The Markdown editor <em>your AI agent can work in.</em></h1>
             <p>OpenMarkdown by Apps That Matter runs in your browser. Claude Code, Codex and Cursor can work in it too. Highlight a paragraph, ask your agent to improve it, and watch the change appear. Every edit can be undone and nothing is saved until you have checked it.</p>
             <div className="om-actions">
-              <a className="button" href={app}>Open the editor <ArrowUpRight size={18}/></a>
-              <a className="text-link" href="#om-demo"><Play size={17}/> Watch the 49-second demo</a>
+              <Button asChild size="lg"><a href={app}>Open the editor <ArrowUpRight aria-hidden="true"/></a></Button>
+              <a className="om-link" href="#om-demo"><Play size={17}/> Watch the 49-second demo</a>
             </div>
             <div className="om-assurances"><span><Check size={14}/> Free and open source</span><span><Check size={14}/> No account required</span><span><Check size={14}/> Your documents stay on your device</span></div>
           </div>
@@ -325,14 +322,14 @@ export default function OpenMarkdown() {
       </section>
 
       <section className="om-agent-strip" aria-label="Works with">
-        <div className="container">
+        <div className="om-wrap">
           <span>Works with</span>
           <ul>{agents.map(agent => <li key={agent}><Bot size={15} aria-hidden="true"/>{agent}</li>)}</ul>
         </div>
       </section>
 
       <section className="om-demo" id="om-demo" aria-labelledby="om-demo-heading">
-        <div className="container section">
+        <div className="om-wrap om-section">
           <div className="om-demo-heading">
             <span className="om-eyebrow"><Play size={13} aria-hidden="true"/> 49-second walkthrough</span>
             <h2 id="om-demo-heading">See your agent edit alongside you.</h2>
@@ -343,8 +340,8 @@ export default function OpenMarkdown() {
         </div>
       </section>
 
-      <section className="container section om-pillars" aria-labelledby="om-why">
-        <div className="section-heading">
+      <section className="om-wrap om-section om-pillars" aria-labelledby="om-why">
+        <div className="om-heading">
           <div><span className="om-eyebrow">Why it’s different</span><h2 id="om-why">Most editors were built for people.<br/><span>This one is built for agents too.</span></h2></div>
           <p>Your agent works on the document you’re looking at, and you can see every change it makes.</p>
         </div>
@@ -356,8 +353,8 @@ export default function OpenMarkdown() {
       </section>
 
       <section className="om-dark-band" id="om-agents" aria-labelledby="om-tools">
-        <div className="container section">
-          <div className="section-heading">
+        <div className="om-wrap om-section">
+          <div className="om-heading">
             <div><span className="om-eyebrow">Five tools, one conversation</span><h2 id="om-tools">Just ask. Your agent does the rest.</h2></div>
             <p>Pick a tool to see what you’d say and what happens in the editor.</p>
           </div>
@@ -365,7 +362,7 @@ export default function OpenMarkdown() {
         </div>
       </section>
 
-      <section className="container section om-desktop" id="om-file-sync" aria-labelledby="om-sync">
+      <section className="om-wrap om-section om-desktop" id="om-file-sync" aria-labelledby="om-sync">
         <div>
           <span className="om-eyebrow"><RefreshCw size={13} aria-hidden="true"/> Live file sync</span>
           <h2 id="om-sync">Your agent edits the file. You watch it change.</h2>
@@ -383,8 +380,8 @@ export default function OpenMarkdown() {
       </section>
 
       <section className="om-features" id="om-features">
-        <div className="container section">
-          <div className="section-heading"><div><span className="om-eyebrow">Everything else you’d expect</span><h2>A great editor, even without an agent.</h2></div></div>
+        <div className="om-wrap om-section">
+          <div className="om-heading"><div><span className="om-eyebrow">Everything else you’d expect</span><h2>A great editor, even without an agent.</h2></div></div>
           <div className="om-feature-grid">
             {features.map(({ icon: Icon, title, description }) => <article key={title}>
               <Icon className="om-feature-icon" size={22} aria-hidden="true"/>
@@ -396,7 +393,7 @@ export default function OpenMarkdown() {
 
       <ThemePreview/>
 
-      <section className="container section om-trust" id="om-privacy" aria-labelledby="om-trust-heading">
+      <section className="om-wrap om-section om-trust" id="om-privacy" aria-labelledby="om-trust-heading">
         <div>
           <span className="om-eyebrow"><Lock size={13} aria-hidden="true"/> Private by default</span>
           <h2 id="om-trust-heading">Your agent connects to your editor. Nothing else can.</h2>
@@ -413,8 +410,8 @@ export default function OpenMarkdown() {
       </section>
 
       <section className="om-setup" id="om-setup" aria-labelledby="om-setup-heading">
-        <div className="container section">
-          <div className="section-heading">
+        <div className="om-wrap om-section">
+          <div className="om-heading">
             <div><span className="om-eyebrow">Get started</span><h2 id="om-setup-heading">Three steps to an agent-ready editor.</h2></div>
             <p>You need desktop Chrome or Edge and Node.js 20.19 or newer. It’s free and you don’t need an account.</p>
           </div>
@@ -424,7 +421,7 @@ export default function OpenMarkdown() {
               <Laptop className="om-feature-icon" size={22} aria-hidden="true"/>
               <h3>Install it on your desktop</h3>
               <p>Open the editor in Chrome or Edge and click the <strong>install icon</strong> in the address bar (or <strong>Menu → Install OpenMarkdown</strong>). It opens in its own window and appears under <strong>Open with</strong> for .md files in Finder, File Explorer and Linux file managers.</p>
-              <a className="text-link" href={desktopSetup}>Desktop setup guide <ArrowUpRight size={16}/></a>
+              <a className="om-link" href={desktopSetup}>Desktop setup guide <ArrowUpRight size={16}/></a>
             </li>
             <li>
               <span className="om-step-number" aria-hidden="true">2</span>
@@ -444,13 +441,13 @@ export default function OpenMarkdown() {
         </div>
       </section>
 
-      <section className="container om-final">
+      <section className="om-wrap om-final">
         <h2>Stop pasting into chat. Let your agent write where you do.</h2>
         <p>Start writing in your browser now, and connect your agent whenever you’re ready.</p>
         <div className="om-actions">
-          <a className="button" href={app}>Open the editor <ArrowRight size={18}/></a>
-          <a className="text-link" href="#om-setup"><Plug size={17}/> Set up the agent bridge</a>
-          <a className="text-link" href={repo}><Github size={17}/> Star on GitHub</a>
+          <Button asChild size="lg"><a href={app}>Open the editor <ArrowRight aria-hidden="true"/></a></Button>
+          <a className="om-link" href="#om-setup"><Plug size={17}/> Set up the agent bridge</a>
+          <a className="om-link" href={repo}><Github size={17}/> Star on GitHub</a>
         </div>
         <p className="om-affiliation">OpenMarkdown by Apps That Matter is an independent product. It is not affiliated with, endorsed by or connected to any other product or company using a similar name.</p>
       </section>

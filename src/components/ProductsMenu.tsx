@@ -1,43 +1,34 @@
-import { useRef } from 'react';
-
-import { products, statusLabels } from '../products';
+import { ChevronDown } from 'lucide-react';
+import { products, productsUrl, statusLabels } from '../products';
 import ProductIcon from './ProductIcon';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from './ui/dropdown-menu';
+import { cn } from '../lib/utils';
 
-export default function ProductsMenu({ homePath = '', onSelect }: { homePath?: string; onSelect?: () => void }) {
-  const menu = useRef<HTMLDetailsElement>(null);
-  const close = () => {
-    if (menu.current) menu.current.open = false;
-  };
-
-  // Keep the link visible until the browser activates its destination.
-  const select = () => window.setTimeout(() => {
-    close();
-    onSelect?.();
-  }, 0);
-
+export default function ProductsMenu({ className }: { homePath?: string; className?: string }) {
   return (
-    <div className="products-nav">
-      <a className="products-nav-label" href={`${homePath}#products`} onClick={select}>Products</a>
-      <details className="products-menu" ref={menu} onBlur={event => {
-      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
-    }} onKeyDown={event => {
-      if (event.key === 'Escape' && event.currentTarget.open) {
-        close();
-        event.currentTarget.querySelector('summary')?.focus();
-      }
-    }}>
-      <summary aria-label="Show product links"></summary>
-        <ul>
-          {products.map(product => (
-            <li key={product.id}>
-              <a href={product.url} onClick={select}>
-                <ProductIcon product={product} />
-                <span><strong>{product.name}</strong><small>{product.category}{product.status === 'soon' && <em className="products-menu-soon"> · {statusLabels.soon}</em>}</small></span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
-    </div>
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger className={cn('group inline-flex items-center gap-1 border-0 bg-transparent outline-none data-[state=open]:text-ink', className)}>
+        Products
+        <ChevronDown size={13} aria-hidden="true" className="transition-transform duration-200 group-data-[state=open]:rotate-180" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start">
+        <DropdownMenuLabel>Products</DropdownMenuLabel>
+        {products.map(product => (
+          <DropdownMenuItem key={product.id} asChild>
+            <a href={product.url}>
+              <ProductIcon product={product} className="size-9 rounded-[10px]" />
+              <span className="grid gap-0.5">
+                <strong className="text-sm font-semibold">{product.name}</strong>
+                <small className="text-xs text-muted">{product.category}{product.status === 'soon' && <> · {statusLabels.soon}</>}</small>
+              </span>
+            </a>
+          </DropdownMenuItem>
+        ))}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <a href={productsUrl} className="text-[13px] text-action">All products</a>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

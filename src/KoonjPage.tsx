@@ -1,10 +1,16 @@
 import CoffeeLink from './components/CoffeeLink';
+import ProductNav, { ProductBrand, productNavLink, productNavMobileLink } from './components/ProductNav';
+import { Badge } from './components/ui/badge';
+import { Button } from './components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './components/ui/accordion';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './components/ui/select';
 import { useEffect, useRef, useState } from 'react';
 import {
   Activity, Archive, ArchiveRestore, ArrowRight, ArrowUpRight, Bell, BookOpen, Bot, CalendarDays, Check, Cloud, Container, Copy,
   Download, FileCheck2, FileText, Fingerprint, FolderOpen, FolderTree, Gauge, Github, HardDrive, KeyRound, Laptop, Layers, LifeBuoy,
-  ListChecks, LoaderCircle, Lock, Mail, MailCheck, Menu, Monitor, Network, PackageCheck, Pause, RotateCcw, ScanSearch, Server, ShieldCheck,
-  Snowflake, Sparkles, Terminal, Thermometer, Users, Workflow, X,
+  ListChecks, LoaderCircle, Lock, Mail, MailCheck, Monitor, Network, PackageCheck, Pause, RotateCcw, ScanSearch, Server, ShieldCheck,
+  Snowflake, Sparkles, Terminal, Thermometer, Users, Workflow,
 } from 'lucide-react';
 import { SiteFooter } from './components/SiteChrome';
 import { privacyUrl } from './legalUrls';
@@ -62,42 +68,36 @@ function CodeBlock({ code, label, prompt = '$' }: { code: string; label: string;
 }
 
 function KoonjHeader({ page }: { page: Page }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const close = () => setMenuOpen(false);
   const href = (id: string) => `${koonjUrl}#${id}`;
 
-  return <header className="kj-nav">
-    <div className="container kj-nav-inner">
-      <a className="kj-nav-brand" href={koonjUrl} onClick={close} aria-label="Koonj by Apps That Matter, product overview">
-        <img src={`${koonjUrl}koonj-mark.svg`} width="36" height="36" alt=""/>
-        <span>Koonj<small>BY APPS THAT MATTER</small></span>
-      </a>
-      <nav className="kj-nav-links" aria-label="Koonj">
-        {navLinks.map(([id, label]) => <a key={id} href={href(id)}>{label}</a>)}
-        <a href={koonjDownloadUrl} aria-current={page === 'download' ? 'page' : undefined}>Download</a>
-        <CoffeeLink />
-      </nav>
-      <div className="kj-nav-actions">
-        <a className="kj-nav-docs" href={docs} target="_blank" rel="noreferrer"><BookOpen size={16} aria-hidden="true"/> Docs <span aria-hidden="true">↗</span></a>
-        {page === 'download'
-          ? <a className="button kj-nav-cta" href={subscribeUrl}>Get updates <Bell size={15}/></a>
-          : <a className="button kj-nav-cta" href={koonjDownloadUrl}>Download <Download size={15}/></a>}
-        <button type="button" className="kj-menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="kj-mobile-nav" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}>
-          {menuOpen ? <X size={22}/> : <Menu size={22}/>}
-        </button>
-      </div>
-    </div>
-    {menuOpen && <nav id="kj-mobile-nav" className="kj-mobile-nav" aria-label="Koonj mobile">
-      {navLinks.map(([id, label]) => <a key={id} href={href(id)} onClick={close}>{label}</a>)}
-      <a href={koonjDownloadUrl} onClick={close}><Download size={17} aria-hidden="true"/> Download</a>
-      <a href={docs} target="_blank" rel="noreferrer" onClick={close}><BookOpen size={17} aria-hidden="true"/> Documentation ↗</a>
-      <CoffeeLink onClick={close} />
-    </nav>}
-  </header>;
+  return <ProductNav
+    brand={<ProductBrand logo={`${koonjUrl}koonj-mark.svg`} name="Koonj" tagline="BY APPS THAT MATTER"/>}
+    brandHref={koonjUrl}
+    brandLabel="Koonj by Apps That Matter, product overview"
+    label="Koonj"
+    mobileLabel="Koonj mobile"
+    links={<>
+      {navLinks.map(([id, label]) => <a key={id} className={productNavLink} href={href(id)}>{label}</a>)}
+      <a className={productNavLink} href={koonjDownloadUrl} aria-current={page === 'download' ? 'page' : undefined}>Download</a>
+      <CoffeeLink className={productNavLink}/>
+    </>}
+    actions={<>
+      <a className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] text-ink/75 transition-colors hover:text-ink sm:inline-flex" href={docs} target="_blank" rel="noreferrer"><BookOpen size={15} aria-hidden="true"/> Docs <span aria-hidden="true" className="text-faint">↗</span></a>
+      {page === 'download'
+        ? <Button asChild size="sm"><a href={subscribeUrl}>Get updates <Bell aria-hidden="true"/></a></Button>
+        : <Button asChild size="sm"><a href={koonjDownloadUrl}>Download <Download aria-hidden="true"/></a></Button>}
+    </>}
+    mobileLinks={close => <>
+      {navLinks.map(([id, label]) => <a key={id} className={productNavMobileLink} href={href(id)} onClick={close}>{label}</a>)}
+      <a className={productNavMobileLink} href={koonjDownloadUrl} onClick={close}><Download aria-hidden="true"/> Download</a>
+      <a className={productNavMobileLink} href={docs} target="_blank" rel="noreferrer" onClick={close}><BookOpen aria-hidden="true"/> Documentation ↗</a>
+      <CoffeeLink className={productNavMobileLink} onClick={close}/>
+    </>}
+  />;
 }
 
 function AvailableNow() {
-  return <span className="atm-status atm-status-available"><span className="atm-status-dot" aria-hidden="true"/>Available now</span>;
+  return <Badge tone="positive"><span className="size-1.5 rounded-full bg-[#30d158]" aria-hidden="true"/>Available now</Badge>;
 }
 
 /* ---------- Overview page ---------- */
@@ -223,11 +223,13 @@ function ProductTour() {
   const [id, setId] = useState<(typeof tour)[number]['id']>(tour[0].id);
   const current = tour.find(item => item.id === id) ?? tour[0];
 
-  return <div className="kj-tour">
-    <div className="kj-tour-tabs" role="tablist" aria-label="Koonj console screens">
-      {tour.map(item => <button key={item.id} type="button" role="tab" id={`kj-tab-${item.id}`} aria-selected={item.id === id} aria-controls="kj-tour-panel" onClick={() => setId(item.id)}>{item.label}</button>)}
+  return <Tabs className="kj-tour" value={id} onValueChange={value => setId(value as typeof id)}>
+    <div className="kj-tour-tabs">
+      <TabsList aria-label="Koonj console screens">
+        {tour.map(item => <TabsTrigger key={item.id} value={item.id}>{item.label}</TabsTrigger>)}
+      </TabsList>
     </div>
-    <div className="kj-tour-panel" id="kj-tour-panel" role="tabpanel" aria-labelledby={`kj-tab-${current.id}`}>
+    <TabsContent value={current.id} className="kj-tour-panel">
       <div className="kj-tour-copy">
         <h3>{current.title}</h3>
         <p>{current.text}</p>
@@ -236,22 +238,24 @@ function ProductTour() {
         <div className="kj-window-bar" aria-hidden="true"><span><i/><i/><i/></span><span>localhost · Koonj console</span><span/></div>
         <img key={current.id} src={`${assets}${current.image}`} width="1600" height={current.height} alt={`Koonj ${current.label} screen. ${current.text}`} loading="lazy"/>
       </figure>
-    </div>
-  </div>;
+    </TabsContent>
+  </Tabs>;
 }
 
 function Inspector() {
   const [id, setId] = useState<(typeof inspectorTabs)[number]['id']>('lineage');
   const current = inspectorTabs.find(item => item.id === id) ?? inspectorTabs[1];
 
-  return <section className="container section kj-inspector" aria-labelledby="kj-inspector-heading">
+  return <section className="kj-wrap kj-section kj-inspector" aria-labelledby="kj-inspector-heading">
     <div>
       <span className="kj-eyebrow"><Fingerprint size={13} aria-hidden="true"/> Lineage and integrity</span>
       <h2 id="kj-inspector-heading">Every file has a history. <span>Koonj keeps it.</span></h2>
       <p>Open any file in the Metadata inspector to see where it lives today, every transfer it has been through, and the checksums that prove it arrived intact. Purge only replaces a source after a verified archive.</p>
-      <div className="kj-segment" role="group" aria-label="Inspector view">
-        {inspectorTabs.map(tab => <button key={tab.id} type="button" aria-pressed={tab.id === id} onClick={() => setId(tab.id)}>{tab.label}</button>)}
-      </div>
+      <Tabs className="kj-segment" value={id} onValueChange={value => setId(value as typeof id)}>
+        <TabsList aria-label="Inspector view">
+          {inspectorTabs.map(tab => <TabsTrigger key={tab.id} value={tab.id}>{tab.label}</TabsTrigger>)}
+        </TabsList>
+      </Tabs>
       <p className="kj-segment-note" aria-live="polite">{current.text}</p>
     </div>
     <figure className="kj-inspector-shot">
@@ -321,15 +325,15 @@ function AiExplorer() {
 
 function Overview({ onBook }: { onBook: () => void }) {
   return <>
-    <section className="container kj-hero" aria-labelledby="kj-headline">
+    <section className="kj-wrap kj-hero" aria-labelledby="kj-headline">
       <div className="kj-hero-grid">
         <div>
           <div className="kj-hero-tags"><AvailableNow/><span className="kj-badge"><Sparkles size={13} aria-hidden="true"/> Open source · Self-hosted</span></div>
           <h1 id="kj-headline">Archive cold files. <em>Bring them back the moment you need them.</em></h1>
           <p>Koonj catalogs every file across your local, NAS, SMB and S3 storage, moves what nobody is using to cheaper object storage, and recalls it on demand: from the console, from Windows Explorer or macOS Finder, or by asking your AI assistant.</p>
           <div className="kj-actions">
-            <a className="button" href={koonjDownloadUrl}>Download Koonj <Download size={17}/></a>
-            <a className="text-link" href={docs} target="_blank" rel="noreferrer"><BookOpen size={16}/> Read the docs <ArrowUpRight size={15}/></a>
+            <Button asChild size="lg"><a href={koonjDownloadUrl}>Download Koonj <Download aria-hidden="true"/></a></Button>
+            <a className="kj-link" href={docs} target="_blank" rel="noreferrer"><BookOpen size={16}/> Read the docs <ArrowUpRight size={15}/></a>
           </div>
           <ul className="kj-assurances">
             <li><Check size={14} aria-hidden="true"/> Runs on your own machine or servers</li>
@@ -342,19 +346,19 @@ function Overview({ onBook }: { onBook: () => void }) {
     </section>
 
     <section className="kj-strip" aria-label="Supported storage">
-      <div className="container">
+      <div className="kj-wrap">
         <span>Works with</span>
         <ul>{storageProviders.map(item => <li key={item}>{item}</li>)}</ul>
       </div>
     </section>
 
-    <section className="container kj-stats" aria-label="Koonj in numbers">
+    <section className="kj-wrap kj-stats" aria-label="Koonj in numbers">
       {stats.map(stat => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
     </section>
 
     <section className="kj-lifecycle" aria-labelledby="kj-lifecycle-heading">
-      <div className="container section">
-        <div className="section-heading">
+      <div className="kj-wrap kj-section">
+        <div className="kj-heading">
           <div><span className="kj-eyebrow">How it works</span><h2 id="kj-lifecycle-heading">From working storage to archive.<br/><span>And back again.</span></h2></div>
           <p>Koonj is named after the crane that carries things across vast distances and always returns home. Your files do the same.</p>
         </div>
@@ -369,8 +373,8 @@ function Overview({ onBook }: { onBook: () => void }) {
       </div>
     </section>
 
-    <section className="container section" id="kj-tour" aria-labelledby="kj-tour-heading">
-      <div className="section-heading">
+    <section className="kj-wrap kj-section" id="kj-tour" aria-labelledby="kj-tour-heading">
+      <div className="kj-heading">
         <div><span className="kj-eyebrow"><Monitor size={13} aria-hidden="true"/> Product tour</span><h2 id="kj-tour-heading">A console your whole team can use.</h2></div>
         <p>Pick a screen to see how Koonj looks and works. These are real screenshots from the Koonj web console.</p>
       </div>
@@ -378,8 +382,8 @@ function Overview({ onBook }: { onBook: () => void }) {
     </section>
 
     <section className="kj-features" id="kj-features" aria-labelledby="kj-features-heading">
-      <div className="container section">
-        <div className="section-heading">
+      <div className="kj-wrap kj-section">
+        <div className="kj-heading">
           <div><span className="kj-eyebrow">Features</span><h2 id="kj-features-heading">Built for real storage estates.<br/><span>Not just a sync script.</span></h2></div>
           <p>Everything you need to find, move and prove what happened to your files, at any scale.</p>
         </div>
@@ -394,7 +398,7 @@ function Overview({ onBook }: { onBook: () => void }) {
     </section>
 
     <section className="kj-dark" id="kj-recall" aria-labelledby="kj-recall-heading">
-      <div className="container section kj-recall">
+      <div className="kj-wrap kj-section kj-recall">
         <div>
           <span className="kj-eyebrow"><HardDrive size={13} aria-hidden="true"/> Transparent recall</span>
           <h2 id="kj-recall-heading">Archived files stay exactly where people expect them.</h2>
@@ -405,7 +409,7 @@ function Overview({ onBook }: { onBook: () => void }) {
             <li><Check size={15} aria-hidden="true"/><span><strong>On a workstation,</strong> <code>koonj mount</code> mounts the catalog as drive K: on Windows or ~/Koonj on macOS and Linux.</span></li>
             <li><Check size={15} aria-hidden="true"/><span><strong>Glacier-aware.</strong> For cold storage classes, Koonj starts the restore and reports the provider’s estimate.</span></li>
           </ul>
-          <a className="text-link kj-light-link" href={doc('/installation/recall-gateway')} target="_blank" rel="noreferrer">Set up transparent recall <ArrowUpRight size={15}/></a>
+          <a className="kj-link kj-light-link" href={doc('/installation/recall-gateway')} target="_blank" rel="noreferrer">Set up transparent recall <ArrowUpRight size={15}/></a>
         </div>
         <RecallDemo/>
       </div>
@@ -414,8 +418,8 @@ function Overview({ onBook }: { onBook: () => void }) {
     <Inspector/>
 
     <section className="kj-ai" id="kj-ai" aria-labelledby="kj-ai-heading">
-      <div className="container section">
-        <div className="section-heading">
+      <div className="kj-wrap kj-section">
+        <div className="kj-heading">
           <div><span className="kj-eyebrow"><Bot size={13} aria-hidden="true"/> AI and MCP</span><h2 id="kj-ai-heading">Manage your archive in plain language.</h2></div>
           <p>Koonj has a built-in Model Context Protocol server. Connect an assistant with a personal access token and ask.</p>
         </div>
@@ -423,14 +427,14 @@ function Overview({ onBook }: { onBook: () => void }) {
         <div className="kj-ai-foot">
           <ul aria-label="Works with">{aiClients.map(client => <li key={client}><Bot size={14} aria-hidden="true"/>{client}</li>)}</ul>
           <div>
-            <a className="text-link" href={doc('/guides/ai-assistants')} target="_blank" rel="noreferrer">Connect your assistant <ArrowUpRight size={15}/></a>
-            <a className="text-link" href={doc('/developers/ai-agents')} target="_blank" rel="noreferrer">Build an agent <ArrowUpRight size={15}/></a>
+            <a className="kj-link" href={doc('/guides/ai-assistants')} target="_blank" rel="noreferrer">Connect your assistant <ArrowUpRight size={15}/></a>
+            <a className="kj-link" href={doc('/developers/ai-agents')} target="_blank" rel="noreferrer">Build an agent <ArrowUpRight size={15}/></a>
           </div>
         </div>
       </div>
     </section>
 
-    <section className="container section kj-security" id="kj-security" aria-labelledby="kj-security-heading">
+    <section className="kj-wrap kj-section kj-security" id="kj-security" aria-labelledby="kj-security-heading">
       <div className="kj-security-intro">
         <span className="kj-eyebrow"><Lock size={13} aria-hidden="true"/> Security and control</span>
         <h2 id="kj-security-heading">Your files. Your infrastructure. <span>Your rules.</span></h2>
@@ -453,8 +457,8 @@ function Overview({ onBook }: { onBook: () => void }) {
     </section>
 
     <section className="kj-usecases" aria-labelledby="kj-fit-heading">
-      <div className="container section">
-        <div className="section-heading">
+      <div className="kj-wrap kj-section">
+        <div className="kj-heading">
           <div><span className="kj-eyebrow">Where Koonj fits</span><h2 id="kj-fit-heading">For teams whose files outlive the project.</h2></div>
           <p>Media studios, engineering and research teams, agencies, legal and IT. Anyone running out of room for work they can’t throw away.</p>
         </div>
@@ -468,14 +472,14 @@ function Overview({ onBook }: { onBook: () => void }) {
       </div>
     </section>
 
-    <section className="container section kj-install" aria-labelledby="kj-install-heading">
+    <section className="kj-wrap kj-section kj-install" aria-labelledby="kj-install-heading">
       <div>
         <span className="kj-eyebrow"><Terminal size={13} aria-hidden="true"/> Get started</span>
         <h2 id="kj-install-heading">Three commands. <span>The whole stack.</span></h2>
         <p>The koonj CLI downloads a verified release, asks a few questions, generates every password and starts Koonj with Docker Compose. Docker is the only prerequisite.</p>
         <div className="kj-actions">
-          <a className="button" href={subscribeUrl}>Subscribe and download <ArrowRight size={17}/></a>
-          <a className="text-link" href={doc('/quickstart')} target="_blank" rel="noreferrer">Follow the quickstart <ArrowUpRight size={15}/></a>
+          <Button asChild size="lg"><a href={subscribeUrl}>Subscribe and download <ArrowRight aria-hidden="true"/></a></Button>
+          <a className="kj-link" href={doc('/quickstart')} target="_blank" rel="noreferrer">Follow the quickstart <ArrowUpRight size={15}/></a>
         </div>
       </div>
       <div className="kj-install-code">
@@ -485,8 +489,8 @@ function Overview({ onBook }: { onBook: () => void }) {
     </section>
 
     <section className="kj-docs" aria-labelledby="kj-docs-heading">
-      <div className="container section">
-        <div className="section-heading">
+      <div className="kj-wrap kj-section">
+        <div className="kj-heading">
           <div><span className="kj-eyebrow"><BookOpen size={13} aria-hidden="true"/> Documentation</span><h2 id="kj-docs-heading">Everything is documented.</h2></div>
           <p>Guides for users, administrators, operators and developers, from your first archive to production.</p>
         </div>
@@ -496,19 +500,19 @@ function Overview({ onBook }: { onBook: () => void }) {
             <span><strong>{title} <ArrowUpRight size={14} aria-hidden="true"/></strong>{text}</span>
           </a>)}
         </div>
-        <a className="button kj-docs-cta" href={docs} target="_blank" rel="noreferrer">Visit the documentation <ArrowUpRight size={17}/></a>
+        <div className="kj-docs-cta"><Button asChild size="lg"><a href={docs} target="_blank" rel="noreferrer">Visit the documentation <ArrowUpRight aria-hidden="true"/></a></Button></div>
       </div>
     </section>
 
-    <section className="container section kj-faq" id="kj-faq" aria-labelledby="kj-faq-heading">
+    <section className="kj-wrap kj-section kj-faq" id="kj-faq" aria-labelledby="kj-faq-heading">
       <div>
         <span className="kj-eyebrow">FAQ</span>
         <h2 id="kj-faq-heading">Questions, answered.</h2>
         <p>Can’t find what you need? <a href={doc('/faq')} target="_blank" rel="noreferrer">Read the full FAQ</a> or <a href={`mailto:${email}?subject=${encodeURIComponent('A question about Koonj')}`}>ask us</a>.</p>
       </div>
-      <div className="kj-faq-list">
-        {faqs.map(item => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}
-      </div>
+      <Accordion type="single" collapsible className="kj-faq-list">
+        {faqs.map(item => <AccordionItem key={item.q} value={item.q}><AccordionTrigger>{item.q}</AccordionTrigger><AccordionContent>{item.a}</AccordionContent></AccordionItem>)}
+      </Accordion>
     </section>
 
     <FinalCta onBook={onBook} page="overview"/>
@@ -516,18 +520,18 @@ function Overview({ onBook }: { onBook: () => void }) {
 }
 
 function FinalCta({ onBook, page }: { onBook: () => void; page: Page }) {
-  return <section className="container kj-final" aria-labelledby="kj-final-heading">
+  return <section className="kj-wrap kj-final" aria-labelledby="kj-final-heading">
     <div>
       <AvailableNow/>
       <h2 id="kj-final-heading">Give your storage room to breathe.</h2>
       <p>Subscribe for free to get release notifications, product news and the installer, or book a call to talk through where your files live and how quickly you need them back.</p>
     </div>
     <div className="kj-final-actions">
-      <a className="button" href={subscribeUrl}>Subscribe for updates <Mail size={17}/></a>
-      <a className="button kj-button-light" href={bookingUrl} aria-haspopup="dialog" onClick={event => { event.preventDefault(); onBook(); }}>Book a 30-minute call <CalendarDays size={17}/></a>
+      <Button asChild size="lg"><a href={subscribeUrl}>Subscribe for updates <Mail aria-hidden="true"/></a></Button>
+      <Button asChild size="lg" variant="light"><a href={bookingUrl} aria-haspopup="dialog" onClick={event => { event.preventDefault(); onBook(); }}>Book a 30-minute call <CalendarDays aria-hidden="true"/></a></Button>
       {page === 'download'
-        ? <a className="text-link" href={docs} target="_blank" rel="noreferrer"><BookOpen size={16}/> Read the documentation <ArrowUpRight size={15}/></a>
-        : <a className="text-link" href={koonjDownloadUrl}><Download size={16}/> Download options</a>}
+        ? <a className="kj-link" href={docs} target="_blank" rel="noreferrer"><BookOpen size={16}/> Read the documentation <ArrowUpRight size={15}/></a>
+        : <a className="kj-link" href={koonjDownloadUrl}><Download size={16}/> Download options</a>}
     </div>
   </section>;
 }
@@ -618,20 +622,20 @@ function SubscribeForm({ onSubscribed }: { onSubscribed: (subscriber: Subscriber
         <span>Organisation <small>(optional)</small></span>
         <input type="text" name="organisation" autoComplete="organization"/>
       </label>
-      <label className="kj-field kj-field-wide">
-        <span>How will you use Koonj? <small>(optional)</small></span>
-        <select name="use_case" defaultValue="">
-          <option value="">Choose one</option>
-          {useCaseOptions.map(item => <option key={item}>{item}</option>)}
-        </select>
-      </label>
+      <div className="kj-field kj-field-wide">
+        <span id="kj-use-case-label">How will you use Koonj? <small>(optional)</small></span>
+        <Select name="use_case">
+          <SelectTrigger aria-labelledby="kj-use-case-label"><SelectValue placeholder="Choose one"/></SelectTrigger>
+          <SelectContent>{useCaseOptions.map(item => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent>
+        </Select>
+      </div>
       <label className="kj-consent kj-field-wide">
         <input type="checkbox" name="consent" value="Yes: Koonj updates, newsletters and release notifications" required/>
         <span>Email me Koonj release notifications, newsletters and product updates. I can unsubscribe at any time.</span>
       </label>
-      <button type="submit" className="button kj-field-wide" disabled={status === 'sending'}>
-        {status === 'sending' ? <>Subscribing… <LoaderCircle size={17} className="kj-spin" aria-hidden="true"/></> : <>Subscribe and unlock download <Download size={17} aria-hidden="true"/></>}
-      </button>
+      <Button type="submit" size="lg" className="kj-field-wide" disabled={status === 'sending'}>
+        {status === 'sending' ? <>Subscribing… <LoaderCircle size={17} className="kj-spin" aria-hidden="true"/></> : <>Subscribe and unlock download <Download aria-hidden="true"/></>}
+      </Button>
       <p className="kj-form-error kj-field-wide" role="alert">{status === 'error' ? error : ''}</p>
     </form>
     <p className="kj-form-note"><Lock size={13} aria-hidden="true"/><span>This list is for Koonj only. We won’t add you to updates about other Apps That Matter products or share your details. Read the <a href={privacyUrl} target="_blank" rel="noopener" aria-label="Privacy notice (opens in a new tab)">privacy notice</a>.</span></p>
@@ -657,7 +661,7 @@ function DownloadPage() {
     : `curl -fsSL ${latestAsset('install.sh')} | sh`;
 
   return <>
-    <section className="container kj-dl-hero" aria-labelledby="kj-dl-heading">
+    <section className="kj-wrap kj-dl-hero" aria-labelledby="kj-dl-heading">
       <div className="kj-dl-intro">
         <div className="kj-hero-tags"><AvailableNow/><span className="kj-badge"><PackageCheck size={13} aria-hidden="true"/> Verified releases</span></div>
         <h1 id="kj-dl-heading">Download <em>Koonj.</em></h1>
@@ -668,10 +672,12 @@ function DownloadPage() {
       {!subscriber ? <SubscribeForm onSubscribed={value => { setSubscriber(value); setJustSubscribed(true); }}/> :
       <div className="kj-dl-card" id="kj-windows" ref={installCard} tabIndex={-1} aria-label="Install Koonj">
         <p className="kj-subscribed" role="status"><MailCheck size={16} aria-hidden="true"/><span>{justSubscribed ? <>Thanks for subscribing! We’ll email Koonj updates to <strong>{subscriber.email}</strong>.</> : <>Subscribed as <strong>{subscriber.email}</strong>.</>}</span></p>
-        <div className="kj-os-tabs" role="tablist" aria-label="Your operating system">
-          <button type="button" role="tab" aria-selected={!isWindows} onClick={() => setOs('unix')}><Laptop size={16} aria-hidden="true"/> macOS & Linux</button>
-          <button type="button" role="tab" aria-selected={isWindows} onClick={() => setOs('windows')}><Monitor size={16} aria-hidden="true"/> Windows</button>
-        </div>
+        <Tabs className="kj-os-tabs" value={os} onValueChange={value => setOs(value as Os)}>
+          <TabsList aria-label="Your operating system">
+            <TabsTrigger value="unix"><Laptop aria-hidden="true"/> macOS & Linux</TabsTrigger>
+            <TabsTrigger value="windows"><Monitor aria-hidden="true"/> Windows</TabsTrigger>
+          </TabsList>
+        </Tabs>
         <ol className="kj-dl-steps">
           <li>
             <span className="kj-dl-num" aria-hidden="true">1</span>
@@ -694,16 +700,16 @@ function DownloadPage() {
           </li>
         </ol>
         <div className="kj-dl-buttons">
-          <a className="button" href={latestAsset(script)}>Download {script} <Download size={17}/></a>
-          <a className="text-link" href={releases}><Github size={16}/> All releases on GitHub <ArrowUpRight size={15}/></a>
+          <Button asChild size="lg"><a href={latestAsset(script)}>Download {script} <Download aria-hidden="true"/></a></Button>
+          <a className="kj-link" href={releases}><Github size={16}/> All releases on GitHub <ArrowUpRight size={15}/></a>
         </div>
       </div>}
       </div>
     </section>
 
     <section className="kj-features" aria-labelledby="kj-req-heading">
-      <div className="container section">
-        <div className="section-heading">
+      <div className="kj-wrap kj-section">
+        <div className="kj-heading">
           <div><span className="kj-eyebrow"><ListChecks size={13} aria-hidden="true"/> Requirements</span><h2 id="kj-req-heading">What you need.</h2></div>
           <p>Run <code>koonj doctor</code> and it checks all of this for you before you install.</p>
         </div>
@@ -718,8 +724,8 @@ function DownloadPage() {
       </div>
     </section>
 
-    {subscriber && <section className="container section" aria-labelledby="kj-other-heading">
-      <div className="section-heading">
+    {subscriber && <section className="kj-wrap kj-section" aria-labelledby="kj-other-heading">
+      <div className="kj-heading">
         <div><span className="kj-eyebrow">More ways to install</span><h2 id="kj-other-heading">Pick the method that fits.</h2></div>
         <p>Every method runs the same container images. They differ in who manages the configuration.</p>
       </div>
@@ -736,31 +742,31 @@ function DownloadPage() {
           <h3>Standalone binary</h3>
           <p>Download the binary for your platform and <code>SHA256SUMS.txt</code> from GitHub Releases.</p>
           <p className="kj-small">On macOS, a binary downloaded with a browser is quarantined. Run <code>xattr -d com.apple.quarantine koonj</code> first.</p>
-          <a className="text-link" href={releases}>Browse releases <ArrowUpRight size={15}/></a>
+          <a className="kj-link" href={releases}>Browse releases <ArrowUpRight size={15}/></a>
         </article>
         <article>
           <Server className="kj-feature-icon" size={22} aria-hidden="true"/>
           <h3>Docker Compose deployment</h3>
           <p>For cloud hosts and production: run the release’s Compose stack yourself, with your own TLS proxy, public hostnames and workload identity.</p>
-          <a className="text-link" href={doc('/installation/docker')} target="_blank" rel="noreferrer">Deployment guide <ArrowUpRight size={15}/></a>
+          <a className="kj-link" href={doc('/installation/docker')} target="_blank" rel="noreferrer">Deployment guide <ArrowUpRight size={15}/></a>
         </article>
         <article>
           <HardDrive className="kj-feature-icon" size={22} aria-hidden="true"/>
           <h3>Transparent recall gateway</h3>
           <p>Add the FUSE and SMB gateways on a Linux host, or run <code>koonj mount</code> on macOS (macFUSE) or Windows (WinFsp) with Java 21+.</p>
-          <a className="text-link" href={doc('/installation/recall-gateway')} target="_blank" rel="noreferrer">Set up recall <ArrowUpRight size={15}/></a>
+          <a className="kj-link" href={doc('/installation/recall-gateway')} target="_blank" rel="noreferrer">Set up recall <ArrowUpRight size={15}/></a>
         </article>
       </div>
-      <a className="text-link kj-compare" href={doc('/installation/overview')} target="_blank" rel="noreferrer">Compare installation methods <ArrowUpRight size={15}/></a>
+      <a className="kj-link kj-compare" href={doc('/installation/overview')} target="_blank" rel="noreferrer">Compare installation methods <ArrowUpRight size={15}/></a>
     </section>}
 
     <section className="kj-dark" aria-labelledby="kj-running-heading">
-      <div className="container section kj-running">
+      <div className="kj-wrap kj-section kj-running">
         <div>
           <span className="kj-eyebrow"><Activity size={13} aria-hidden="true"/> After install</span>
           <h2 id="kj-running-heading">What’s running when it finishes.</h2>
           <p>The CLI waits until every service is healthy. Manage it all with <code>koonj start</code>, <code>stop</code>, <code>status</code>, <code>logs</code>, <code>upgrade</code>, <code>backup</code> and <code>restore</code>.</p>
-          <a className="text-link kj-light-link" href={doc('/cli/commands')} target="_blank" rel="noreferrer">CLI command reference <ArrowUpRight size={15}/></a>
+          <a className="kj-link kj-light-link" href={doc('/cli/commands')} target="_blank" rel="noreferrer">CLI command reference <ArrowUpRight size={15}/></a>
         </div>
         <table className="kj-table">
           <thead><tr><th scope="col">Service</th><th scope="col">Where</th></tr></thead>
@@ -769,7 +775,7 @@ function DownloadPage() {
       </div>
     </section>
 
-    <section className="container section kj-assets" aria-labelledby="kj-assets-heading">
+    <section className="kj-wrap kj-section kj-assets" aria-labelledby="kj-assets-heading">
       <div>
         <span className="kj-eyebrow"><PackageCheck size={13} aria-hidden="true"/> Release assets</span>
         <h2 id="kj-assets-heading">Every release is verifiable.</h2>
@@ -783,8 +789,8 @@ function DownloadPage() {
     </section>
 
     <section className="kj-docs" aria-labelledby="kj-next-heading">
-      <div className="container section">
-        <div className="section-heading">
+      <div className="kj-wrap kj-section">
+        <div className="kj-heading">
           <div><span className="kj-eyebrow"><BookOpen size={13} aria-hidden="true"/> Next steps</span><h2 id="kj-next-heading">Installed? Here’s where to go next.</h2></div>
         </div>
         <div className="kj-doc-grid">
@@ -804,7 +810,7 @@ export default function Koonj({ page }: { page: Page }) {
   const [bookingOpen, setBookingOpen] = useState(false);
 
   return <div className="kj-page">
-    <a className="skip-link" href="#kj-content" onClick={event => {
+    <a className="kj-skip" href="#kj-content" onClick={event => {
       event.preventDefault();
       document.getElementById('kj-content')?.focus();
     }}>Skip to content</a>
