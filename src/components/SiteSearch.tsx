@@ -1,16 +1,14 @@
 import { useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { koonjDownloadUrl, koonjUrl, openMarkdownUrl, productsUrl, studioUrl, workUrl } from '../products';
+import { koonjDownloadUrl, koonjUrl, openMarkdownUrl, productsUrl } from '../products';
 
 const home = import.meta.env.BASE_URL;
 const entries = [
   { title: 'OpenMarkdown by Apps That Matter', url: openMarkdownUrl, description: 'Free Markdown editor built for AI agents and web browsers, with live preview, export and sharing.', keywords: 'formatting toolbar markdown pdf html download open source ai agent mcp claude code codex cursor file sync desktop' },
-  { title: 'ATM Content Studio', url: studioUrl, description: 'Coming soon: an AI-powered studio for creating content.', keywords: 'artificial intelligence writing upcoming early access' },
   { title: 'Koonj', url: koonjUrl, description: 'Catalog, archive, and recall files across local, NAS, SMB, and S3-compatible storage.', keywords: 'Amazon S3 Glacier MinIO NAS SMB FUSE file lifecycle archive recall storage tiering catalog lineage checksum mcp ai open source' },
   { title: 'Download Koonj', url: koonjDownloadUrl, description: 'Install Koonj with the koonj CLI on macOS, Linux, or Windows. Docker is the only prerequisite.', keywords: 'install installer cli docker compose release documentation docs' },
   { title: 'Products', url: productsUrl, description: 'Browse all Apps That Matter products.', keywords: 'software tools' },
   { title: 'How we build', url: home + '#capabilities', description: 'The AI, data, and software foundations behind our products.', keywords: 'services analytics cloud development ai data engineering' },
-  { title: 'Client work', url: workUrl, description: 'Websites and applications we have built for clients.', keywords: 'portfolio projects custom websites JazBooM Melabagan Banquets' },
   { title: 'About us', url: home + '#about', description: 'Meet the team behind Apps That Matter.', keywords: 'founder Rishu Shrivastava' },
   { title: 'Contact', url: home + '#contact', description: 'Book a call or email us about your project.', keywords: 'sales support meeting' },
 ];

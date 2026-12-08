@@ -12,7 +12,7 @@ import LegalDialog from './LegalDialog';
 import { disclaimerUrl, privacyUrl } from '../legalUrls';
 import Logo from './Logo';
 import ProductsMenu from './ProductsMenu';
-import { productsUrl, workUrl } from '../products';
+import { productsUrl } from '../products';
 import SiteSearch from './SiteSearch';
 
 const wordpressUrl = 'https://tech-spaghetti.com/';
@@ -21,13 +21,10 @@ const links = [
   ['#/products', 'Products'],
   ['#capabilities', 'How we build'],
   ['#about', 'About us'],
-  [workUrl, 'Client work'],
 ] as const;
 
 const linkHref = (homePath: string, href: string) => href.startsWith('#') ? homePath + href : href;
-const isCurrent = (href: string, active: string) => href === workUrl
-  ? (active === 'work' ? 'page' : undefined)
-  : (href === `#${active}` ? 'location' : undefined);
+const isCurrent = (href: string, active: string) => href === `#${active}` ? 'location' as const : undefined;
 
 export function SiteHeader({ homePath = '', active = '', onBook }: {
   homePath?: string;
@@ -108,7 +105,6 @@ export function SiteFooter({ homePath = '' }: { homePath?: string }) {
           <nav className="footer-group" aria-labelledby="footer-explore">
             <h2 className="eyebrow" id="footer-explore">Explore</h2>
             <a href={productsUrl}>Products</a>
-            <a href={workUrl}>Client work</a>
             <button type="button" aria-haspopup="dialog" onClick={() => setSupportOpen(true)}>Support</button>
           </nav>
           <nav className="footer-group" aria-labelledby="footer-connect">
