@@ -43,21 +43,30 @@ Use the URL printed by Vite. The configured base path is `/` for the GitHub Page
 ## Project structure
 
 ```text
+index.html                     Home page metadata (one entry HTML per route below)
+products/ openmarkdown/ koonj/ koonj/download/ privacy/ disclaimer/
+                               Per-route entry HTML with page-specific metadata
 src/
-  App.tsx                      Page content, navigation, and interactions
+  main.tsx                     Client entry: hydrates the prerendered page
+  prerender.tsx                Server render used by scripts/prerender.mjs
+  App.tsx                      Home and products pages, routing by path
+  OpenMarkdown.tsx             OpenMarkdown product page (styles in openmarkdown.css)
   KoonjPage.tsx                Koonj product and download pages (styles in koonj.css)
   LegalPage.tsx                Website privacy and disclaimer documents
+  products.ts, legalUrls.ts    Product catalogue and shared URLs
+  analytics.ts                 Consent-gated analytics
   index.css                    Site styles and responsive layouts
-  components/
-    Logo.tsx                   Shared logo asset rendering
-    BookingDialog.tsx          Calendly scheduling dialog and booking URL
-    LegalDialog.tsx            Support dialog
-public/
-  atm-logo*                    Reusable logo variants
-  favicon*                     Browser icons
-  apple-touch-icon.png         Apple home-screen icon
-index.html                     Page metadata and favicon links
-vite.config.ts                 Build configuration and deployment base path
+  components/                  Site chrome, dialogs, menus, search, logo
+  components/ui/               Radix-based UI primitives
+public/                        Static files copied as-is to the site root
+  atm-logo*, favicon*          Logo variants and browser icons
+  koonj/, openmarkdown/        Product screenshots, video and icons
+scripts/prerender.mjs          Injects prerendered HTML into dist/ after build
+marketing/                     Launch posts and promo images (not deployed)
+  brand/                       Social banners and cover images
+  <product>/<date>-<topic>/    Material for each launch or release
+.claude/skills/social-launch/  Skill that generates the marketing/ material
+vite.config.ts                 Build configuration and route entries
 .github/workflows/deploy.yml   GitHub Pages deployment
 ```
 

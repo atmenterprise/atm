@@ -1,16 +1,7 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
-.idea
+# Dependencies and build output
 /node_modules
 /dist
-public/openmarkdown/.DS_Store
-public/.DS_Store
-public/koonj/.DS_Store
-.DS_Store
-.DS_Store
-marketing/.DS_Store
-src/.DS_Store
+
+# Editor and OS files
+.idea
 .DS_Store
