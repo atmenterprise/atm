@@ -55,8 +55,6 @@
 .products-menu a::selection, .products-menu a ::selection { background: #dedfd9; }
 .studio-menu-icon { display: grid; place-items: center; border-radius: 8px; background: #dce9d8; color: #294b37; font-size: 1.25rem; }
 .koonj-product-mark { background: #eae9dd; }
-.studio-detail { max-width: 640px; }
-.studio-detail > p { margin-top: 16px; }
 @media (max-width: 700px) {
   .mobile-nav .products-nav { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid #e3e3da; }
   .mobile-nav .products-nav > a { border: 0; }
