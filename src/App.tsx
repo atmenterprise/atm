@@ -1,5 +1,7 @@
 import { SubscriptionProvider } from './components/Subscription';
-import { koonjDownloadUrl, koonjUrl, openMarkdownUrl, products, productsUrl, statusLabels, type Product } from './products';
+import { koonjDownloadUrl, koonjUrl, openMarkdownUrl, products, productsUrl, releasesUrl, statusLabels, type Product } from './products';
+import ReleasesPage from './ReleasesPage';
+import { latestRelease } from './releases';
 import ProductIcon from './components/ProductIcon';
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Sparkles, Database, Code2, Check, ChevronRight, Mail, CalendarDays } from 'lucide-react';
@@ -184,10 +186,11 @@ function HeroArt() {
   </div>;
 }
 
-type Page = 'home' | 'products' | LegalDocument;
+type Page = 'home' | 'products' | 'releases' | LegalDocument;
 
 const sitePages = new Map<string, Page>([
   [productsUrl, 'products'],
+  [releasesUrl, 'releases'],
   [privacyUrl, 'privacy'],
   [disclaimerUrl, 'disclaimer'],
 ]);
@@ -215,6 +218,7 @@ function SitePage({ page }: { page: Page }) {
     <SiteHeader homePath={homePath} active={active} onBook={() => setBookingOpen(true)} />
     <main id="main" tabIndex={-1} className="outline-none">
       {(page === 'privacy' || page === 'disclaimer') && <LegalPage kind={page} />}
+      {page === 'releases' && <ReleasesPage />}
       {page === 'products' && (
         <div className={cn(shell, 'py-20 md:py-28')}>
           <div className="mb-14 text-center">
@@ -227,7 +231,12 @@ function SitePage({ page }: { page: Page }) {
       {isHome && <>
         <section id="hero" className="overflow-hidden pb-6 pt-16 md:pt-24">
           <div className={cn(shell, 'text-center')}>
-            <p className={cn(eyebrow, 'inline-flex items-center gap-2')}><span className="size-1.5 rounded-full bg-brand" /> AN INDEPENDENT PRODUCT STUDIO</p>
+            {latestRelease && <a href={`${releasesUrl}#${latestRelease.id}`} className="mb-8 inline-flex max-w-full items-center gap-2 rounded-full bg-surface py-1.5 pl-1.5 pr-4 text-[13px] text-ink/80 transition-colors hover:bg-hairline">
+              <Badge tone="brand">New</Badge>
+              <span className="truncate">{latestRelease.product.name} {latestRelease.version}: {latestRelease.title}</span>
+              <ChevronRight size={14} className="shrink-0 text-faint" aria-hidden="true" />
+            </a>}
+            <p className={cn(eyebrow, 'flex items-center justify-center gap-2')}><span className="size-1.5 rounded-full bg-brand" /> AN INDEPENDENT PRODUCT STUDIO</p>
             <h1 className="mx-auto mb-0 mt-6 max-w-4xl font-display text-[48px] font-semibold leading-[1.04] tracking-[-.04em] sm:text-[64px] md:text-[84px]">
               Big ideas.<br />Real intelligence.<br /><span className="bg-gradient-to-r from-[#a06a00] via-[#d08a00] to-[#e0561b] bg-clip-text text-transparent">Built to matter.</span>
             </h1>

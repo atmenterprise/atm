@@ -1,13 +1,14 @@
-import CoffeeLink from './components/CoffeeLink';
+import CoffeeLink, { coffeeUrl } from './components/CoffeeLink';
 import ProductNav, { ProductBrand, productNavLink, productNavMobileLink } from './components/ProductNav';
 import { Badge } from './components/ui/badge';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from './components/ui/dropdown-menu';
 import { Button } from './components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './components/ui/accordion';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './components/ui/select';
 import { useEffect, useRef, useState } from 'react';
 import {
-  Activity, Archive, ArchiveRestore, ArrowRight, ArrowUpRight, Bell, BookOpen, Bot, CalendarDays, Check, Cloud, Container, Copy,
+  Activity, Archive, ChevronDown, Coffee, History, ArchiveRestore, ArrowRight, ArrowUpRight, Bell, BookOpen, Bot, CalendarDays, Check, Cloud, Container, Copy,
   Download, FileCheck2, FileText, Fingerprint, FolderOpen, FolderTree, Gauge, Github, HardDrive, KeyRound, Laptop, Layers, LifeBuoy,
   ListChecks, LoaderCircle, Lock, Mail, MailCheck, Monitor, Network, PackageCheck, Pause, RotateCcw, ScanSearch, Server, ShieldCheck,
   Snowflake, Sparkles, Terminal, Thermometer, Users, Workflow,
@@ -15,7 +16,7 @@ import {
 import { SiteFooter } from './components/SiteChrome';
 import { privacyUrl } from './legalUrls';
 import BookingDialog, { bookingUrl } from './components/BookingDialog';
-import { koonjDownloadUrl, koonjUrl } from './products';
+import { koonjDownloadUrl, koonjUrl, releasesUrl } from './products';
 import './koonj.css';
 
 const assets = `${koonjUrl}images/`;
@@ -40,6 +41,8 @@ const navLinks = [
   ['kj-security', 'Security'],
   ['kj-faq', 'FAQ'],
 ] as const;
+// The desktop bar shows the first few sections; the rest sit in the “More” menu.
+const primaryNavCount = 4;
 
 /* ---------- Shared pieces ---------- */
 
@@ -77,12 +80,22 @@ function KoonjHeader({ page }: { page: Page }) {
     label="Koonj"
     mobileLabel="Koonj mobile"
     links={<>
-      {navLinks.map(([id, label]) => <a key={id} className={productNavLink} href={href(id)}>{label}</a>)}
-      <a className={productNavLink} href={koonjDownloadUrl} aria-current={page === 'download' ? 'page' : undefined}>Download</a>
-      <CoffeeLink className={productNavLink}/>
+      {navLinks.slice(0, primaryNavCount).map(([id, label]) => <a key={id} className={productNavLink} href={href(id)}>{label}</a>)}
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger className={`${productNavLink} group inline-flex items-center gap-1 border-0 bg-transparent outline-none data-[state=open]:text-ink`}>
+          More <ChevronDown size={13} aria-hidden="true" className="transition-transform duration-200 group-data-[state=open]:rotate-180"/>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="min-w-[14rem]">
+          <DropdownMenuLabel>On this page</DropdownMenuLabel>
+          {navLinks.slice(primaryNavCount).map(([id, label]) => <DropdownMenuItem key={id} asChild><a href={href(id)}>{label}</a></DropdownMenuItem>)}
+          <DropdownMenuSeparator/>
+          <DropdownMenuItem asChild><a href={`${releasesUrl}?product=koonj`}><History size={16} className="text-faint" aria-hidden="true"/> Release notes</a></DropdownMenuItem>
+          <DropdownMenuItem asChild><a href={docs} target="_blank" rel="noreferrer"><BookOpen size={16} className="text-faint" aria-hidden="true"/> Documentation <span aria-hidden="true" className="ml-auto text-faint">↗</span></a></DropdownMenuItem>
+          <DropdownMenuItem asChild><a href={coffeeUrl} target="_blank" rel="noreferrer"><Coffee size={16} className="text-faint" aria-hidden="true"/> Buy us a coffee <span aria-hidden="true" className="ml-auto text-faint">↗</span></a></DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </>}
     actions={<>
-      <a className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] text-ink/75 transition-colors hover:text-ink sm:inline-flex" href={docs} target="_blank" rel="noreferrer"><BookOpen size={15} aria-hidden="true"/> Docs <span aria-hidden="true" className="text-faint">↗</span></a>
       {page === 'download'
         ? <Button asChild size="sm"><a href={subscribeUrl}>Get updates <Bell aria-hidden="true"/></a></Button>
         : <Button asChild size="sm"><a href={koonjDownloadUrl}>Download <Download aria-hidden="true"/></a></Button>}
@@ -90,6 +103,7 @@ function KoonjHeader({ page }: { page: Page }) {
     mobileLinks={close => <>
       {navLinks.map(([id, label]) => <a key={id} className={productNavMobileLink} href={href(id)} onClick={close}>{label}</a>)}
       <a className={productNavMobileLink} href={koonjDownloadUrl} onClick={close}><Download aria-hidden="true"/> Download</a>
+      <a className={productNavMobileLink} href={`${releasesUrl}?product=koonj`} onClick={close}>Release notes</a>
       <a className={productNavMobileLink} href={docs} target="_blank" rel="noreferrer" onClick={close}><BookOpen aria-hidden="true"/> Documentation ↗</a>
       <CoffeeLink className={productNavMobileLink} onClick={close}/>
     </>}

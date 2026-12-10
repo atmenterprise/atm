@@ -4,6 +4,7 @@ import { Button } from './components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
 import { Tooltip } from './components/ui/tooltip';
 import { SiteFooter } from './components/SiteChrome';
+import { releasesUrl } from './products';
 import { useEffect, useId, useRef, useState } from 'react';
 import {
   ArrowRight, ArrowUpRight, Bot, Check, Copy, Download, Eye, FilePlus2, FolderOpen, Github, Laptop, Lock, Moon,
@@ -26,6 +27,7 @@ const navLinks = [
   ['#om-features', 'Features'],
   ['#om-privacy', 'Privacy'],
   ['#om-setup', 'Get started'],
+  [`${releasesUrl}?product=openmarkdown`, 'Releases'],
 ] as const;
 
 const chapters = [

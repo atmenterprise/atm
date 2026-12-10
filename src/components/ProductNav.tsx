@@ -55,7 +55,7 @@ export default function ProductNav({ brand, brandHref, brandLabel, links, action
   </>;
 }
 
-export const productNavLink = 'rounded-full px-3 py-1.5 text-[13px] text-ink/75 transition-colors hover:text-ink aria-[current]:font-medium aria-[current]:text-ink';
+export const productNavLink = 'whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] text-ink/75 transition-colors hover:text-ink aria-[current]:font-medium aria-[current]:text-ink';
 export const productNavMobileLink = 'flex items-center gap-3 border-b border-hairline py-3.5 font-display text-[22px] font-semibold tracking-[-.02em] text-ink [&_svg]:size-5 [&_svg]:text-faint';
 
 export function ProductBrand({ logo, name, tagline, className }: { logo: string; name: ReactNode; tagline: string; className?: string }) {

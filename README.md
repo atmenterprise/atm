@@ -44,7 +44,7 @@ Use the URL printed by Vite. The configured base path is `/` for the GitHub Page
 
 ```text
 index.html                     Home page metadata (one entry HTML per route below)
-products/ openmarkdown/ koonj/ koonj/download/ privacy/ disclaimer/
+products/ releases/ openmarkdown/ koonj/ koonj/download/ privacy/ disclaimer/
                                Per-route entry HTML with page-specific metadata
 src/
   main.tsx                     Client entry: hydrates the prerendered page
@@ -81,6 +81,24 @@ Vite copies files from `public/` into the build output. Reference public assets 
 - **Contact and social links:** edit `src/App.tsx` for contact information and `src/components/SiteChrome.tsx` for footer profiles.
 - **Privacy and disclaimer:** edit `src/LegalPage.tsx` and keep the privacy notice consistent with any changes to data collection or integrations.
 - **Page title, description, and favicons:** edit `index.html`.
+
+### Publishing release notes
+
+Release notes live in `release_notes/<product>/releases.md` (`koonj` or `openmarkdown`) and appear on `/releases/`, on each product’s “Releases” link, and as the “New” pill on the home page. Add the newest release at the top of the file:
+
+```md
+## 0.2.0 — Short title
+Date: 2026-12-07
+Download: [Label for the main download](https://…)
+Download: [Any extra link](https://…)
+Summary: One sentence under the title (optional).
+
+### Improvements
+- Bullets support **bold**, `code` and [links](https://…).
+  - Indent two spaces for a sub-point.
+```
+
+Push to `main` and the deploy workflow publishes it. The build fails with a clear message if a release has no valid `Date:` or the folder isn’t a known product, so a broken note never goes live.
 
 ## Deployment
 

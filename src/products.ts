@@ -3,6 +3,7 @@ export const productsUrl = `${base}products/`;
 export const openMarkdownUrl = `${base}openmarkdown/`;
 export const koonjUrl = `${base}koonj/`;
 export const koonjDownloadUrl = `${koonjUrl}download/`;
+export const releasesUrl = `${base}releases/`;
 
 export const statusLabels = { available: 'Available now', soon: 'Coming soon' } as const;
 export type ProductStatus = keyof typeof statusLabels;

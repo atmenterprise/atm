@@ -13,7 +13,7 @@ import { disclaimerUrl, privacyUrl } from '../legalUrls';
 import Logo from './Logo';
 import ProductsMenu from './ProductsMenu';
 import ProductIcon from './ProductIcon';
-import { products, productsUrl } from '../products';
+import { products, productsUrl, releasesUrl } from '../products';
 import SiteSearch from './SiteSearch';
 import { Button } from './ui/button';
 import { Dialog, DialogClose, DialogContent, DialogTitle } from './ui/dialog';
@@ -160,6 +160,7 @@ export function SiteFooter({ homePath = '' }: { homePath?: string }) {
           <nav className="flex flex-col" aria-labelledby="footer-explore">
             <h2 className={footerHeading} id="footer-explore">Explore</h2>
             <a className={footerLink} href={productsUrl}>Products</a>
+            <a className={footerLink} href={releasesUrl}>Release notes</a>
             <button type="button" className={footerLink} aria-haspopup="dialog" onClick={() => setSupportOpen(true)}>Support</button>
           </nav>
           <nav className="flex flex-col" aria-labelledby="footer-connect">

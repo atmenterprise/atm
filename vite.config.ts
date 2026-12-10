@@ -12,6 +12,7 @@ export default defineConfig(() => {
           home: path.resolve(__dirname, 'index.html'),
           openmarkdown: path.resolve(__dirname, 'openmarkdown/index.html'),
           products: path.resolve(__dirname, 'products/index.html'),
+          releases: path.resolve(__dirname, 'releases/index.html'),
           koonj: path.resolve(__dirname, 'koonj/index.html'),
           koonjDownload: path.resolve(__dirname, 'koonj/download/index.html'),
           privacy: path.resolve(__dirname, 'privacy/index.html'),
