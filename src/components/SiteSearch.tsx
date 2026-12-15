@@ -3,13 +3,14 @@ import { ChevronRight, Search } from 'lucide-react';
 import { Button } from './ui/button';
 import { Dialog, DialogContent, DialogTitle } from './ui/dialog';
 import { Tooltip } from './ui/tooltip';
-import { koonjDownloadUrl, koonjUrl, openMarkdownUrl, productsUrl, releasesUrl } from '../products';
+import { koonjDownloadUrl, koonjUrl, langbraidUrl, openMarkdownUrl, productsUrl, releasesUrl } from '../products';
 
 const home = import.meta.env.BASE_URL;
 const entries = [
   { title: 'OpenMarkdown by Apps That Matter', url: openMarkdownUrl, description: 'Free Markdown editor built for AI agents and web browsers, with live preview, export and sharing.', keywords: 'formatting toolbar markdown pdf html download open source ai agent mcp claude code codex cursor file sync desktop' },
   { title: 'Koonj', url: koonjUrl, description: 'Catalog, archive, and recall files across local, NAS, SMB, and S3-compatible storage.', keywords: 'Amazon S3 Glacier MinIO NAS SMB FUSE file lifecycle archive recall storage tiering catalog lineage checksum mcp ai open source' },
   { title: 'Download Koonj', url: koonjDownloadUrl, description: 'Install Koonj with the koonj CLI on macOS, Linux, or Windows. Docker is the only prerequisite.', keywords: 'install installer cli docker compose release documentation docs' },
+  { title: 'LangBraid', url: langbraidUrl, description: 'An open-source Java framework for AI agents that pause for approval, survive crashes and explain every step.', keywords: 'java llm ai agent framework tools approval human in the loop durable resume crash claude openai gemini ollama hugging face opentelemetry postgres testing open source langchain4j spring' },
   { title: 'Release notes', url: releasesUrl, description: 'What’s new in Koonj and OpenMarkdown, with download links for every release.', keywords: 'releases changelog version update new download whats new improvements' },
   { title: 'Products', url: productsUrl, description: 'Browse all Apps That Matter products.', keywords: 'software tools' },
   { title: 'How we build', url: home + '#capabilities', description: 'The AI, data, and software foundations behind our products.', keywords: 'services analytics cloud development ai data engineering' },

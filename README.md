@@ -4,11 +4,13 @@ Apps That Matter is an independent product studio building AI-powered software. 
 
 ## What’s included
 
-- A product-first home page: Koonj and OpenMarkdown are available now.
-- The Products page lists **OpenMarkdown by Apps That Matter** and **Koonj**.
+- A product-first home page: Koonj, OpenMarkdown and LangBraid are available now.
+- The Products page lists **OpenMarkdown by Apps That Matter**, **Koonj** and **LangBraid**.
 - A Koonj product page (`/koonj/`) with a product tour, features, transparent recall, AI/MCP, security and FAQ sections, plus a separate download page (`/koonj/download/`) with koonj CLI install instructions and links to the [Koonj documentation](https://koonj-docs.appsthatmatter.uk).
+- A LangBraid product page (`/langbraid/`) for the open-source Java AI agent framework, with an interactive agent anatomy and playground, code examples, a crash-and-resume demo, run records, providers, Maven and Gradle setup and FAQ. It links to the [LangBraid documentation](https://langbraid-docs.appsthatmatter.uk).
 - A Calendly booking pop-up for 30-minute calls, alongside email enquiries.
-- Footer links to GitHub, LinkedIn, X, WordPress (Tech Spaghetti), DEV, and Substack.
+- A home-page Community section that invites visitors to the [Apps That Matter Discord](https://discord.gg/2BaYR5xCqf).
+- Footer icons for GitHub, LinkedIn, Discord and Substack, a Community column, and smaller links to Tech Spaghetti (WordPress) and DEV.
 - A privacy notice (`/privacy/`) and a website disclaimer (`/disclaimer/`).
 - Reusable ATM logo assets, favicons, and an Apple touch icon.
 
@@ -44,7 +46,7 @@ Use the URL printed by Vite. The configured base path is `/` for the GitHub Page
 
 ```text
 index.html                     Home page metadata (one entry HTML per route below)
-products/ releases/ openmarkdown/ koonj/ koonj/download/ privacy/ disclaimer/
+products/ releases/ openmarkdown/ koonj/ koonj/download/ langbraid/ privacy/ disclaimer/
                                Per-route entry HTML with page-specific metadata
 src/
   main.tsx                     Client entry: hydrates the prerendered page
@@ -52,6 +54,7 @@ src/
   App.tsx                      Home and products pages, routing by path
   OpenMarkdown.tsx             OpenMarkdown product page (styles in openmarkdown.css)
   KoonjPage.tsx                Koonj product and download pages (styles in koonj.css)
+  LangBraidPage.tsx            LangBraid product page (styles in langbraid.css)
   LegalPage.tsx                Website privacy and disclaimer documents
   products.ts, legalUrls.ts    Product catalogue and shared URLs
   analytics.ts                 Consent-gated analytics
@@ -60,7 +63,8 @@ src/
   components/ui/               Radix-based UI primitives
 public/                        Static files copied as-is to the site root
   atm-logo*, favicon*          Logo variants and browser icons
-  koonj/, openmarkdown/        Product screenshots, video and icons
+  koonj/, openmarkdown/, langbraid/
+                               Product screenshots, diagrams, video and icons
 scripts/prerender.mjs          Injects prerendered HTML into dist/ after build
 marketing/                     Launch posts and promo images (not deployed)
   brand/                       Social banners and cover images
@@ -78,13 +82,13 @@ Vite copies files from `public/` into the build output. Reference public assets 
 - **Design:** edit `src/index.css`.
 - **Brand assets:** update the relevant files in `public/`. The inline, square, and icon variants are selected by `src/components/Logo.tsx`.
 - **Scheduling:** update `bookingUrl` in `src/components/BookingDialog.tsx`. The current booking page is [Apps That Matter on Calendly](https://calendly.com/atmenterprise23/30min). The scheduler loads when a visitor opens the booking dialog; a direct link is available as a fallback.
-- **Contact and social links:** edit `src/App.tsx` for contact information and `src/components/SiteChrome.tsx` for footer profiles.
+- **Contact and social links:** edit `src/App.tsx` for contact information and `src/components/SiteChrome.tsx` for footer profiles. The Discord invite is `discordUrl` in `src/components/Discord.tsx`.
 - **Privacy and disclaimer:** edit `src/LegalPage.tsx` and keep the privacy notice consistent with any changes to data collection or integrations.
 - **Page title, description, and favicons:** edit `index.html`.
 
 ### Publishing release notes
 
-Release notes live in `release_notes/<product>/releases.md` (`koonj` or `openmarkdown`) and appear on `/releases/`, on each product’s “Releases” link, and as the “New” pill on the home page. Add the newest release at the top of the file:
+Release notes live in `release_notes/<product>/releases.md` (`koonj`, `openmarkdown` or `langbraid`) and appear on `/releases/`, on each product’s “Releases” link, and as the “New” pill on the home page. Add the newest release at the top of the file:
 
 ```md
 ## 0.2.0 — Short title

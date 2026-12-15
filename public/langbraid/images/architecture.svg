@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="title">LangBraid architecture</title>
+  <desc id="desc">An application calls an agent. The agent loop calls models through model interceptors and tools through tool interceptors, writes every step to a journal kept by a run store, and reports events, telemetry and run records.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6E6E73"/>
+    </marker>
+    <style>
+      .title { font-size: 17px; font-weight: 700; fill: #1D1D1F; }
+      .sub { font-size: 13px; fill: #6E6E73; }
+      .light { fill: #FFFFFF; }
+      .edge { stroke: #6E6E73; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .label { font-size: 12px; fill: #86868B; font-weight: 600; letter-spacing: 0.06em; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="598" rx="18" fill="#FFFFFF" stroke="#E8E8ED"/>
+
+  <!-- Application -->
+  <rect x="330" y="24" width="300" height="56" rx="10" fill="#1D1D1F"/>
+  <text x="480" y="49" text-anchor="middle" class="title light" style="fill:#FFFFFF">Your application</text>
+  <text x="480" y="68" text-anchor="middle" font-size="13" fill="#E8E8ED">call · run · resume · runRecord</text>
+  <path d="M480 80 V108" class="edge"/>
+
+  <!-- Agent -->
+  <rect x="250" y="110" width="460" height="68" rx="10" fill="#FFF6CC" stroke="#8A6D00" stroke-width="1.6"/>
+  <text x="480" y="138" text-anchor="middle" class="title">Agent&lt;T&gt;</text>
+  <text x="480" y="160" text-anchor="middle" class="sub">instructions · tools · output type · limits · approvals</text>
+  <path d="M480 178 V210" class="edge"/>
+
+  <!-- Agent loop -->
+  <rect x="250" y="212" width="460" height="72" rx="10" fill="#FFDE59" stroke="#8A6D00" stroke-width="1.6"/>
+  <text x="480" y="241" text-anchor="middle" class="title">Agent loop</text>
+  <text x="480" y="263" text-anchor="middle" class="sub" style="fill:#1D1D1F">build request → call model → run tools → repeat</text>
+
+  <!-- Branches -->
+  <path d="M250 248 H170 V318" class="edge"/>
+  <path d="M710 248 H790 V318" class="edge"/>
+  <path d="M560 284 V318" class="edge"/>
+
+  <!-- Model side -->
+  <text x="40" y="306" class="label">MODELS</text>
+  <rect x="40" y="320" width="260" height="48" rx="8" fill="#F5F5F7" stroke="#D2D2D7"/>
+  <text x="170" y="349" text-anchor="middle" class="sub" style="fill:#1D1D1F;font-weight:600">Model interceptors</text>
+  <path d="M170 368 V390" class="edge"/>
+  <rect x="40" y="392" width="260" height="48" rx="8" fill="#FFF6CC" stroke="#8A6D00"/>
+  <text x="170" y="421" text-anchor="middle" class="sub" style="fill:#1D1D1F;font-weight:600">ChatModel</text>
+  <path d="M170 440 V462" class="edge"/>
+  <rect x="40" y="464" width="260" height="104" rx="8" fill="#1D1D1F"/>
+  <text x="170" y="494" text-anchor="middle" font-size="14" font-weight="700" fill="#FFDE59">Provider modules</text>
+  <text x="170" y="520" text-anchor="middle" font-size="13" fill="#FFFFFF">Claude · OpenAI · Gemini</text>
+  <text x="170" y="542" text-anchor="middle" font-size="13" fill="#FFFFFF">Ollama · Hugging Face</text>
+
+  <!-- Tool side -->
+  <text x="660" y="306" class="label">TOOLS</text>
+  <rect x="660" y="320" width="260" height="48" rx="8" fill="#F5F5F7" stroke="#D2D2D7"/>
+  <text x="790" y="349" text-anchor="middle" class="sub" style="fill:#1D1D1F;font-weight:600">Tool interceptors</text>
+  <path d="M790 368 V390" class="edge"/>
+  <rect x="660" y="392" width="260" height="48" rx="8" fill="#FFF6CC" stroke="#8A6D00"/>
+  <text x="790" y="421" text-anchor="middle" class="sub" style="fill:#1D1D1F;font-weight:600">Tool · ToolProvider</text>
+  <path d="M790 440 V462" class="edge"/>
+  <rect x="660" y="464" width="260" height="104" rx="8" fill="#1D1D1F"/>
+  <text x="790" y="494" text-anchor="middle" font-size="14" font-weight="700" fill="#FFDE59">Your code</text>
+  <text x="790" y="520" text-anchor="middle" font-size="13" fill="#FFFFFF">Java functions · APIs · databases</text>
+  <text x="790" y="542" text-anchor="middle" font-size="13" fill="#FFFFFF">Other agents, used as tools</text>
+
+  <!-- Journal and outputs -->
+  <text x="350" y="306" class="label">STATE &amp; EVIDENCE</text>
+  <rect x="350" y="320" width="260" height="64" rx="8" fill="#FFF6CC" stroke="#8A6D00" stroke-width="1.6"/>
+  <text x="480" y="346" text-anchor="middle" class="sub" style="fill:#1D1D1F;font-weight:700">RunStore (journal)</text>
+  <text x="480" y="367" text-anchor="middle" font-size="12" fill="#6E6E73">append-only · memory or PostgreSQL</text>
+  <rect x="350" y="400" width="260" height="44" rx="8" fill="#F5F5F7" stroke="#D2D2D7"/>
+  <text x="480" y="427" text-anchor="middle" font-size="13" fill="#1D1D1F">Run events → your UI</text>
+  <rect x="350" y="456" width="260" height="44" rx="8" fill="#F5F5F7" stroke="#D2D2D7"/>
+  <text x="480" y="483" text-anchor="middle" font-size="13" fill="#1D1D1F">RunObserver → OpenTelemetry</text>
+  <rect x="350" y="512" width="260" height="56" rx="8" fill="#F5F5F7" stroke="#D2D2D7"/>
+  <text x="480" y="536" text-anchor="middle" font-size="13" fill="#1D1D1F">Run record → JSON</text>
+  <text x="480" y="555" text-anchor="middle" font-size="12" fill="#6E6E73">timeline · run graph</text>
+</svg>
