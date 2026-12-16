@@ -3,7 +3,7 @@ import { ChevronRight, Search } from 'lucide-react';
 import { Button } from './ui/button';
 import { Dialog, DialogContent, DialogTitle } from './ui/dialog';
 import { Tooltip } from './ui/tooltip';
-import { koonjDownloadUrl, koonjUrl, langbraidUrl, openMarkdownUrl, productsUrl, releasesUrl } from '../products';
+import { koonjDownloadUrl, koonjUrl, langbraidUrl, openMarkdownUrl, productsUrl, releasesUrl, storageConnectorsUrl } from '../products';
 
 const home = import.meta.env.BASE_URL;
 const entries = [
@@ -11,7 +11,8 @@ const entries = [
   { title: 'Koonj', url: koonjUrl, description: 'Catalog, archive, and recall files across local, NAS, SMB, and S3-compatible storage.', keywords: 'Amazon S3 Glacier MinIO NAS SMB FUSE file lifecycle archive recall storage tiering catalog lineage checksum mcp ai open source' },
   { title: 'Download Koonj', url: koonjDownloadUrl, description: 'Install Koonj with the koonj CLI on macOS, Linux, or Windows. Docker is the only prerequisite.', keywords: 'install installer cli docker compose release documentation docs' },
   { title: 'LangBraid', url: langbraidUrl, description: 'An open-source Java framework for AI agents that pause for approval, survive crashes and explain every step.', keywords: 'java llm ai agent framework tools approval human in the loop durable resume crash claude openai gemini ollama hugging face opentelemetry postgres testing open source langchain4j spring' },
-  { title: 'Release notes', url: releasesUrl, description: 'What’s new in Koonj and OpenMarkdown, with download links for every release.', keywords: 'releases changelog version update new download whats new improvements' },
+  { title: 'Storage connectors', url: storageConnectorsUrl, description: 'Signed, installable Java storage connectors for Koonj and your own apps, with a public catalog.', keywords: 'storage connector catalog bundle plugin java spi s3 gcs google cloud azure blob adls sharepoint onedrive google drive databricks hdfs smb nas koonj signed open source' },
+  { title: 'Release notes', url: releasesUrl, description: 'What’s new in Koonj, OpenMarkdown, LangBraid and storage connectors, with download links for every release.', keywords: 'releases changelog version update new download whats new improvements' },
   { title: 'Products', url: productsUrl, description: 'Browse all Apps That Matter products.', keywords: 'software tools' },
   { title: 'How we build', url: home + '#capabilities', description: 'The AI, data, and software foundations behind our products.', keywords: 'services analytics cloud development ai data engineering' },
   { title: 'About us', url: home + '#about', description: 'Meet the team behind Apps That Matter.', keywords: 'founder Rishu Shrivastava' },

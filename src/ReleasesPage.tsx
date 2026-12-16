@@ -6,7 +6,7 @@ import { Button } from './components/ui/button';
 import { products, releasesUrl } from './products';
 import { formatReleaseDate, releases, type Release } from './releases';
 
-const productParam: Record<string, string> = { koonj: 'koonj', markdown: 'openmarkdown', langbraid: 'langbraid' };
+const productParam: Record<string, string> = { koonj: 'koonj', markdown: 'openmarkdown', langbraid: 'langbraid', 'storage-connectors': 'storage-connectors' };
 
 /** Renders the inline Markdown the release notes allow: `code`, **bold** and [links](url). */
 export function InlineMarkdown({ text }: { text: string }) {
@@ -85,7 +85,7 @@ export default function ReleasesPage() {
     <div className="text-center">
       <p className="m-0 text-xs font-semibold tracking-[.12em] text-faint">WHAT’S NEW</p>
       <h1 className="m-0 mt-4 font-display text-[48px] font-semibold tracking-[-.035em] md:text-[72px]">Release notes</h1>
-      <p className="mx-auto m-0 mt-3 max-w-xl text-xl text-muted md:text-2xl">Every release of Koonj and OpenMarkdown, what changed, and where to get it.</p>
+      <p className="mx-auto m-0 mt-3 max-w-xl text-xl text-muted md:text-2xl">Every release of our products, what changed, and where to get it.</p>
     </div>
 
     <div className="mt-12 grid gap-3 sm:grid-cols-2">

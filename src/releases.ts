@@ -21,7 +21,7 @@ export type Release = {
   latest: boolean;
 };
 
-const productFolders: Record<string, Product['id']> = { koonj: 'koonj', openmarkdown: 'markdown', langbraid: 'langbraid' };
+const productFolders: Record<string, Product['id']> = { koonj: 'koonj', openmarkdown: 'markdown', langbraid: 'langbraid', 'storage-connectors': 'storage-connectors' };
 
 const files = import.meta.glob('/release_notes/*/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 

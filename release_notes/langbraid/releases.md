@@ -17,13 +17,10 @@ Summary: One sentence shown under the title (optional).
 Push to main and the release appears on /releases/ automatically.
 -->
 
-<!--
-Draft for the first release. Set the date, then remove this comment's markers.
-
 ## 0.1.0 — First release
-Date: YYYY-MM-DD
+Date: 2026-12-16
 Download: [Maven Central](https://central.sonatype.com/namespace/uk.appsthatmatter.langbraid)
-Download: [Source on GitHub](https://github.com/atmenterprise/langbraid/releases/tag/v0.1.0)
+Download: [Source on GitHub](https://github.com/atmenterprise/langbraid/releases/tag/0.1.0)
 Summary: An open-source Java 21 framework for AI agents that pause for approval, survive a crash and explain every step.
 
 - Agents with typed tools, structured output, streaming events, interceptors and replaceable prompts.
@@ -32,4 +29,9 @@ Summary: An open-source Java 21 framework for AI agents that pause for approval,
 - Run records as versioned JSON, a plain-text timeline or a run graph, with redaction on export.
 - Providers for Claude, OpenAI, Gemini, Ollama and Hugging Face.
 - OpenTelemetry traces and metrics, and `langbraid-test` for offline tests.
--->
+- Add it with the BOM, `uk.appsthatmatter.langbraid:langbraid-bom:0.1.0`. See the [installation guide](https://langbraid-docs.appsthatmatter.uk/installation).
+
+### Known limitations
+- The Claude, OpenAI, Gemini and Hugging Face contract tests replay responses written from each API's documentation. They haven't been recorded against the live services yet.
+- An agent that requires approval can't be used as a tool.
+- The run record, run event and run graph formats are still versioned `0.1-draft`.

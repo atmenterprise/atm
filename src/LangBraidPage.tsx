@@ -564,7 +564,7 @@ const timeline = `Run c6f06ffc… by forecaster: completed in 0.156s, 20 tokens 
 
 const recordJson = `{
   "format": "langbraid.run-record",
-  "version": "0.1",
+  "version": "0.1-draft",
   "run": {
     "agent": { "name": "forecaster", "fingerprint": "sha256:1e1bc3…" },
     "status": "completed",
@@ -823,7 +823,7 @@ function Overview({ onBook }: { onBook: () => void }) {
         <div>
           <span className="lb-eyebrow"><Terminal size={13} aria-hidden="true"/> Get started</span>
           <h2 id="lb-install-heading">Your first agent <span>in 15 minutes.</span></h2>
-          <p>Add the BOM and one provider from Maven Central, set your API key, and run the quickstart. Java 21 or later.</p>
+          <p>LangBraid 0.1.0 is on Maven Central. Add the BOM and one provider, set your API key, and run the quickstart. Java 21 or later.</p>
           <ol className="lb-start-steps">
             <li><span>1</span>Add LangBraid to your build</li>
             <li><span>2</span>Export your provider’s API key, or start Ollama</li>

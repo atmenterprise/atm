@@ -4,6 +4,7 @@ export const openMarkdownUrl = `${base}openmarkdown/`;
 export const koonjUrl = `${base}koonj/`;
 export const koonjDownloadUrl = `${koonjUrl}download/`;
 export const langbraidUrl = `${base}langbraid/`;
+export const storageConnectorsUrl = `${base}storage-connectors/`;
 export const releasesUrl = `${base}releases/`;
 
 export const statusLabels = { available: 'Available now', soon: 'Coming soon' } as const;
@@ -36,6 +37,15 @@ export const products = [
     status: 'available' as ProductStatus,
     category: 'AI agent framework for Java',
     summary: 'Build LLM agents in Java that call tools, pause for approval, survive a crash and explain every step, with Claude, OpenAI, Gemini, Ollama or Hugging Face.',
+  },
+  {
+    id: 'storage-connectors',
+    name: 'Storage connectors',
+    url: storageConnectorsUrl,
+    icon: `${storageConnectorsUrl}storage-connectors-mark.svg`,
+    status: 'available' as ProductStatus,
+    category: 'Storage connectors for Java and Koonj',
+    summary: 'Signed, installable Java connectors for disks, network shares, S3, Google Cloud, Azure, SharePoint, Google Drive, Databricks and HDFS, behind one small API.',
   },
 ] as const;
 

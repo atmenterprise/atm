@@ -1,5 +1,5 @@
 import { SubscriptionProvider } from './components/Subscription';
-import { koonjDownloadUrl, koonjUrl, langbraidUrl, openMarkdownUrl, products, productsUrl, releasesUrl, statusLabels, type Product } from './products';
+import { koonjDownloadUrl, koonjUrl, langbraidUrl, openMarkdownUrl, products, productsUrl, releasesUrl, statusLabels, storageConnectorsUrl, type Product } from './products';
 import ReleasesPage from './ReleasesPage';
 import { latestRelease } from './releases';
 import ProductIcon from './components/ProductIcon';
@@ -10,6 +10,7 @@ import { SiteFooter, SiteHeader } from './components/SiteChrome';
 import OpenMarkdown from './OpenMarkdown';
 import Koonj from './KoonjPage';
 import LangBraid from './LangBraidPage';
+import StorageConnectors from './StorageConnectorsPage';
 import LegalPage, { type LegalDocument } from './LegalPage';
 import { disclaimerUrl, privacyUrl } from './legalUrls';
 import BookingDialog, { bookingUrl } from './components/BookingDialog';
@@ -75,10 +76,26 @@ const showcases = [
     primary: { label: 'Get started', href: `${langbraidUrl}#lb-start` },
     secondary: { label: 'Explore LangBraid', href: langbraidUrl },
   },
+  {
+    id: 'storage-connectors',
+    tagline: 'One storage API. Every place your files live.',
+    highlights: [
+      'Reach S3, Google Cloud, Azure, SharePoint, Google Drive, Databricks and HDFS',
+      'Install signed bundles in Koonj, or add them to any Java app',
+      'Every connector passes the same conformance kit',
+    ],
+    chips: ['Open source', 'Java 21', 'Signed bundles', 'Works with Koonj'],
+    image: `${storageConnectorsUrl}images/catalog.png`,
+    imageWidth: 1920,
+    imageHeight: 1320,
+    imageAlt: 'The storage connector catalog listing each connector with its versions, size, signer, SHA-256 and download',
+    primary: { label: 'Browse the catalog', href: 'https://storage-connectors.appsthatmatter.uk/' },
+    secondary: { label: 'Explore storage connectors', href: storageConnectorsUrl },
+  },
 ] as const;
 
 const communityPerks = [
-  { icon: MessagesSquare, title: 'Ask and answer', text: 'Get help with Koonj, OpenMarkdown or LangBraid from the people who build and use them.' },
+  { icon: MessagesSquare, title: 'Ask and answer', text: 'Get help with Koonj, OpenMarkdown, LangBraid or storage connectors from the people who build and use them.' },
   { icon: Sparkles, title: 'Share what you build', text: 'Show your archives, documents and agents, and see what others are making.' },
   { icon: Lightbulb, title: 'Shape what’s next', text: 'Suggest features, report what gets in your way, and tell us what matters to you.' },
   { icon: Megaphone, title: 'Hear it first', text: 'Release news and updates from the team, as they happen.' },
@@ -248,7 +265,7 @@ function SitePage({ page }: { page: Page }) {
         <div className={cn(shell, 'py-20 md:py-28')}>
           <div className="mb-14 text-center">
             <h1 className="m-0 font-display text-[48px] font-semibold tracking-[-.035em] md:text-[72px]">Products</h1>
-            <p className="m-0 mt-3 text-xl text-muted md:text-2xl">Explore Koonj, OpenMarkdown and LangBraid.</p>
+            <p className="m-0 mt-3 text-xl text-muted md:text-2xl">Explore Koonj, OpenMarkdown, LangBraid and storage connectors.</p>
           </div>
           <ProductGrid />
         </div>
@@ -265,12 +282,12 @@ function SitePage({ page }: { page: Page }) {
             <h1 className="mx-auto mb-0 mt-6 max-w-4xl font-display text-[48px] font-semibold leading-[1.04] tracking-[-.04em] sm:text-[64px] md:text-[84px]">
               Big ideas.<br />Real intelligence.<br /><span className="bg-gradient-to-r from-[#a06a00] via-[#d08a00] to-[#e0561b] bg-clip-text text-transparent">Built to matter.</span>
             </h1>
-            <p className="mx-auto mb-0 mt-7 max-w-2xl text-lg leading-relaxed text-muted md:text-[21px]">Apps That Matter builds AI-powered software for the way people actually work. Use Koonj to manage your files, OpenMarkdown to edit your documents and LangBraid to build AI agents in Java.</p>
+            <p className="mx-auto mb-0 mt-7 max-w-2xl text-lg leading-relaxed text-muted md:text-[21px]">Apps That Matter builds AI-powered software for the way people actually work. Use Koonj to manage your files, OpenMarkdown to edit your documents, LangBraid to build AI agents in Java and storage connectors to reach any storage.</p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
               <Button asChild size="lg"><a href="#products">Explore our products <ArrowRight aria-hidden="true" /></a></Button>
               <a className="inline-flex items-center gap-1 text-[17px] text-action underline-offset-4 hover:underline" href={openMarkdownUrl}>Try OpenMarkdown free <ChevronRight size={17} aria-hidden="true" /></a>
             </div>
-            <p className="m-0 mt-8 inline-flex items-center gap-3 text-[11px] font-semibold tracking-[.14em] text-faint"><span className="h-px w-6 bg-line" /> 3 PRODUCTS AVAILABLE <span className="h-px w-6 bg-line" /></p>
+            <p className="m-0 mt-8 inline-flex items-center gap-3 text-[11px] font-semibold tracking-[.14em] text-faint"><span className="h-px w-6 bg-line" /> 4 PRODUCTS AVAILABLE <span className="h-px w-6 bg-line" /></p>
             <HeroArt />
           </div>
         </section>
@@ -292,7 +309,7 @@ function SitePage({ page }: { page: Page }) {
               label="01 / OUR PRODUCTS"
               title="Software for the work"
               muted="that matters most."
-              intro="Three products, all available now. Koonj keeps your files under control. OpenMarkdown gives you and your AI agent one place to write. LangBraid lets Java teams build AI agents they can trust."
+              intro="Four products, all available now. Koonj keeps your files under control. OpenMarkdown gives you and your AI agent one place to write. LangBraid lets Java teams build AI agents they can trust. Storage connectors let Koonj, and your own Java apps, reach any storage."
             />
             <ProductShowcase />
           </div>
@@ -430,6 +447,7 @@ function RoutedPage({ path }: { path: string }) {
   if (path === koonjUrl) return <Koonj page="overview" />;
   if (path === koonjDownloadUrl) return <Koonj page="download" />;
   if (path === langbraidUrl) return <LangBraid />;
+  if (path === storageConnectorsUrl) return <StorageConnectors />;
   return <SitePage page={page} />;
 }
 

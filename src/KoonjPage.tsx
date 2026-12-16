@@ -16,7 +16,7 @@ import {
 import { SiteFooter } from './components/SiteChrome';
 import { privacyUrl } from './legalUrls';
 import BookingDialog, { bookingUrl } from './components/BookingDialog';
-import { koonjDownloadUrl, koonjUrl, releasesUrl } from './products';
+import { koonjDownloadUrl, koonjUrl, releasesUrl, storageConnectorsUrl } from './products';
 import './koonj.css';
 
 const assets = `${koonjUrl}images/`;
@@ -363,6 +363,7 @@ function Overview({ onBook }: { onBook: () => void }) {
       <div className="kj-wrap">
         <span>Works with</span>
         <ul>{storageProviders.map(item => <li key={item}>{item}</li>)}</ul>
+        <a className="kj-strip-more" href={storageConnectorsUrl}>More with storage connectors →</a>
       </div>
     </section>
 
