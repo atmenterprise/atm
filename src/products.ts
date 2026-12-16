@@ -3,6 +3,7 @@ export const productsUrl = `${base}products/`;
 export const openMarkdownUrl = `${base}openmarkdown/`;
 export const koonjUrl = `${base}koonj/`;
 export const koonjDownloadUrl = `${koonjUrl}download/`;
+export const langbraidUrl = `${base}langbraid/`;
 export const releasesUrl = `${base}releases/`;
 
 export const statusLabels = { available: 'Available now', soon: 'Coming soon' } as const;
@@ -26,6 +27,15 @@ export const products = [
     status: 'available' as ProductStatus,
     category: 'File lifecycle management',
     summary: 'Catalog files across local, NAS and S3 storage, archive what’s cold, and recall it from the console, a file manager or an AI assistant.',
+  },
+  {
+    id: 'langbraid',
+    name: 'LangBraid',
+    url: langbraidUrl,
+    icon: `${langbraidUrl}langbraid-mark.png`,
+    status: 'available' as ProductStatus,
+    category: 'AI agent framework for Java',
+    summary: 'Build LLM agents in Java that call tools, pause for approval, survive a crash and explain every step, with Claude, OpenAI, Gemini, Ollama or Hugging Face.',
   },
 ] as const;
 

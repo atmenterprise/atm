@@ -1,10 +1,11 @@
 import { publicationUrl, SubstackLogo } from './Substack';
+import { DiscordLogo, discordUrl } from './Discord';
 import wordpressIcon from '../assets/wordpress.svg';
 import devIcon from '../assets/dev.svg';
 import CoffeeLink from './CoffeeLink';
 import { SubscribeLink } from './Subscription';
 import { useState, type ReactNode } from 'react';
-import { ArrowUp, ArrowUpRight, CalendarDays, Github, Linkedin, Menu, Twitter, X } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, CalendarDays, Github, Linkedin, Menu, X } from 'lucide-react';
 import BookingDialog, { bookingUrl } from './BookingDialog';
 import CookieConsent from './CookieConsent';
 import { analyticsConfigured } from '../analytics';
@@ -26,6 +27,7 @@ const links = [
   ['#/products', 'Products'],
   ['#capabilities', 'How we build'],
   ['#about', 'About us'],
+  ['#community', 'Community'],
 ] as const;
 
 const linkHref = (homePath: string, href: string) => href.startsWith('#') ? homePath + href : href;
@@ -129,7 +131,7 @@ function SocialLink({ href, label, children }: { href: string; label: string; ch
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className="grid size-9 place-items-center rounded-full bg-white text-ink/70 shadow-[inset_0_0_0_1px_var(--color-hairline)] transition-colors hover:text-ink hover:shadow-[inset_0_0_0_1px_var(--color-line)] [&_img]:size-4 [&_svg]:size-4"
+      className="grid size-10 place-items-center rounded-full bg-white text-ink/75 shadow-[inset_0_0_0_1px_var(--color-hairline)] transition-colors hover:text-ink hover:shadow-[inset_0_0_0_1px_var(--color-line)] [&_svg]:size-[18px]"
     >{children}</a>
   </Tooltip>;
 }
@@ -148,12 +150,10 @@ export function SiteFooter({ homePath = '' }: { homePath?: string }) {
           <div>
             <a href={`${homePath}#hero`} aria-label="Apps That Matter home" className="inline-flex rounded-md"><Logo variant="inline" size="sm" className="h-9" /></a>
             <p className="m-0 mb-5 mt-3 text-[13px] leading-relaxed text-muted">Thoughtful technology.<br />For the things that matter.</p>
-            <nav className="flex flex-wrap gap-2" aria-label="Social media">
+            <nav className="flex flex-wrap gap-2.5" aria-label="Follow Apps That Matter">
               <SocialLink href="https://github.com/atmenterprise" label="Apps That Matter on GitHub"><Github /></SocialLink>
               <SocialLink href="https://www.linkedin.com/in/rishushrivastava/" label="Connect on LinkedIn"><Linkedin /></SocialLink>
-              <SocialLink href="https://x.com/appsthatmater" label="Apps That Matter on X"><Twitter /></SocialLink>
-              <SocialLink href={wordpressUrl} label="Tech Spaghetti on WordPress"><img src={wordpressIcon} width="18" height="18" alt="" /></SocialLink>
-              <SocialLink href="https://dev.to/rishuatgithub" label="@rishuatgithub on DEV"><img src={devIcon} width="18" height="18" alt="" /></SocialLink>
+              <SocialLink href={discordUrl} label="Join the community on Discord"><DiscordLogo /></SocialLink>
               <SocialLink href={publicationUrl} label="Apps That Matter on Substack"><SubstackLogo /></SocialLink>
             </nav>
           </div>
@@ -163,8 +163,10 @@ export function SiteFooter({ homePath = '' }: { homePath?: string }) {
             <a className={footerLink} href={releasesUrl}>Release notes</a>
             <button type="button" className={footerLink} aria-haspopup="dialog" onClick={() => setSupportOpen(true)}>Support</button>
           </nav>
-          <nav className="flex flex-col" aria-labelledby="footer-connect">
-            <h2 className={footerHeading} id="footer-connect">Stay connected</h2>
+          <nav className="flex flex-col" aria-labelledby="footer-community">
+            <h2 className={footerHeading} id="footer-community">Community</h2>
+            <a className={footerLink} href={discordUrl} target="_blank" rel="noreferrer">Join us on Discord</a>
+            <a className={footerLink} href={linkHref(homePath, '#community')}>Meet the community</a>
             <SubscribeLink className={footerLink} />
             <CoffeeLink className={footerLink} />
           </nav>
@@ -172,7 +174,11 @@ export function SiteFooter({ homePath = '' }: { homePath?: string }) {
             <h2 className={footerHeading} id="footer-blog-title">ATM on Substack</h2>
             <p className="m-0 max-w-[30ch] text-xs leading-5 text-muted">Product news and release notes from Apps That Matter.</p>
             <a className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-action hover:underline underline-offset-2 [&_svg]:size-3.5" href={publicationUrl}><SubstackLogo /> Read on Substack</a>
-            <small className="mt-3 block text-xs text-faint">Also writing for <a className="text-muted underline underline-offset-2 hover:text-ink" href={wordpressUrl}>Tech Spaghetti</a>.</small>
+            <p className="m-0 mt-5 text-xs leading-5 text-faint">Also writing on</p>
+            <ul className="m-0 mt-1 flex list-none flex-wrap gap-x-4 gap-y-1 p-0">
+              <li><a className={cn(footerLink, 'inline-flex items-center gap-1.5')} href={wordpressUrl} target="_blank" rel="noreferrer"><img src={wordpressIcon} width="12" height="12" alt="" className="opacity-60" /> Tech Spaghetti</a></li>
+              <li><a className={cn(footerLink, 'inline-flex items-center gap-1.5')} href="https://dev.to/rishuatgithub" target="_blank" rel="noreferrer"><img src={devIcon} width="12" height="12" alt="" className="opacity-60" /> DEV</a></li>
+            </ul>
           </section>
         </div>
         <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line/70 pt-5">

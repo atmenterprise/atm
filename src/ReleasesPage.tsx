@@ -6,7 +6,7 @@ import { Button } from './components/ui/button';
 import { products, releasesUrl } from './products';
 import { formatReleaseDate, releases, type Release } from './releases';
 
-const productParam: Record<string, string> = { koonj: 'koonj', markdown: 'openmarkdown' };
+const productParam: Record<string, string> = { koonj: 'koonj', markdown: 'openmarkdown', langbraid: 'langbraid' };
 
 /** Renders the inline Markdown the release notes allow: `code`, **bold** and [links](url). */
 export function InlineMarkdown({ text }: { text: string }) {

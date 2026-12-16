@@ -15,6 +15,7 @@ export default defineConfig(() => {
           releases: path.resolve(__dirname, 'releases/index.html'),
           koonj: path.resolve(__dirname, 'koonj/index.html'),
           koonjDownload: path.resolve(__dirname, 'koonj/download/index.html'),
+          langbraid: path.resolve(__dirname, 'langbraid/index.html'),
           privacy: path.resolve(__dirname, 'privacy/index.html'),
           disclaimer: path.resolve(__dirname, 'disclaimer/index.html'),
         },
