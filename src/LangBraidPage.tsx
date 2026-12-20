@@ -671,7 +671,7 @@ const faqs = [
   { q: 'What happens if my process crashes while a tool is running?', a: 'On resume, read-only and idempotent tools run again, idempotent ones with the same key. A tool with a side effect waits for a person to decide, because nobody knows whether it took effect. LangBraid never repeats it silently.' },
   { q: 'Does it work with Spring Boot?', a: 'Yes. LangBraid is a plain library, so agents are ordinary beans. Pass your DataSource to the PostgreSQL store and your OpenTelemetry instance to the observer.' },
   { q: 'Does it send my prompts anywhere?', a: 'Only to the model provider you choose. Logs and telemetry leave prompts and tool data out unless you turn them on. Nothing is sent to Apps That Matter.' },
-  { q: 'Is LangBraid free?', a: 'Yes. It’s open source under the GNU General Public License version 3. For help building agents with it, contact Apps That Matter.' },
+  { q: 'Is LangBraid free?', a: 'Yes. It’s open source under the Apache License 2.0. For help building agents with it, contact Apps That Matter.' },
 ];
 
 /* ---------- Page ---------- */

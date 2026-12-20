@@ -3,16 +3,18 @@ import { LifeBuoy } from 'lucide-react';
 import { Button } from './ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from './ui/dialog';
 
-const supportEmail = 'atmenterprise23@gmail.com';
+import { supportEmail, supportSiteUrl } from '../contact';
+
 const inlineLink = 'text-action underline-offset-2 hover:underline';
 const external = (href: string, label: string) => <a className={inlineLink} href={href} target="_blank" rel="noopener noreferrer">{label}</a>;
 
 const notice = {
-  title: 'Support',
+  title: 'Support policy',
   summary: 'Where to get help with Apps That Matter, our products, and our open-source projects.',
-  reviewed: '28 November 2026',
+  reviewed: '20 December 2026',
   sections: [
-    ['General enquiries', <>For questions about our products, partnerships, or anything not specific to a product, email <a className={inlineLink} href={`mailto:${supportEmail}?subject=${encodeURIComponent('Support request')}`}>{supportEmail}</a>. Email is our main support channel.</>],
+    ['Support site', <>Our support site, {external(supportSiteUrl, 'support.appsthatmatter.uk')}, is the main place to get help with our products. Ask ATM Assist, our assistant, which answers from our product documentation, or raise a support request and follow the conversation with our team. You need an account to raise a request.</>],
+    ['General enquiries', <>For questions about partnerships, or anything not specific to a product, email <a className={inlineLink} href={`mailto:${supportEmail}?subject=${encodeURIComponent('Support request')}`}>{supportEmail}</a>.</>],
     ['Product bugs and feature requests', <>OpenMarkdown, Koonj, LangBraid and storage connectors are open source, and their public GitHub issue trackers are the best place to report a bug or suggest an improvement: {external('https://github.com/atmenterprise/openMarkdown/issues', 'OpenMarkdown issues')}, {external('https://github.com/atmenterprise/koonj/issues', 'Koonj issues')}, {external('https://github.com/atmenterprise/langbraid/issues', 'LangBraid issues')} and {external('https://github.com/atmenterprise/storage-connectors/issues', 'storage connector issues')}. Before opening a new issue, please search existing ones and add to a matching report rather than creating a duplicate.</>],
     ['Writing a helpful report', 'Include the product version, your browser and operating system, the steps to reproduce the problem, what you expected, and what happened instead. Screenshots, logs, or a small sample file make issues much easier to investigate. Please keep each issue to a single topic and follow the project’s contributing guidelines and code of conduct.'],
     ['Keep sensitive information private', <>GitHub issues are public. Do not include passwords, API keys, personal data, or confidential files. If you believe you have found a security vulnerability, please do not open a public issue; report it privately to <a className={inlineLink} href={`mailto:${supportEmail}?subject=${encodeURIComponent('Security report')}`}>{supportEmail}</a> so it can be addressed before details are disclosed.</>],
@@ -40,7 +42,7 @@ export default function LegalDialog({ open, onOpenChange }: { open: boolean; onO
           ))}
           <section className="my-5 rounded-2xl bg-surface p-5">
             <h3 className="m-0 mb-1 text-[17px] font-semibold tracking-[-.01em] text-ink">Still need help?</h3>
-            <p className="m-0 text-[15px] text-muted">Email <a className={inlineLink} href={`mailto:${supportEmail}?subject=${encodeURIComponent('Support request')}`}>{supportEmail}</a>.</p>
+            <p className="m-0 text-[15px] text-muted">Visit {external(supportSiteUrl, 'support.appsthatmatter.uk')} or email <a className={inlineLink} href={`mailto:${supportEmail}?subject=${encodeURIComponent('Support request')}`}>{supportEmail}</a>.</p>
           </section>
         </div>
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-hairline px-6 py-4 sm:px-10">

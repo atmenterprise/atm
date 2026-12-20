@@ -11,7 +11,8 @@ Apps That Matter is an independent product studio building AI-powered software. 
 - A Calendly booking pop-up for 30-minute calls, alongside email enquiries.
 - A home-page Community section that invites visitors to the [Apps That Matter Discord](https://discord.gg/2BaYR5xCqf).
 - Footer icons for GitHub, LinkedIn, Discord and Substack, a Community column, and smaller links to Tech Spaghetti (WordPress) and DEV.
-- A privacy notice (`/privacy/`) and a website disclaimer (`/disclaimer/`).
+- Support: **Support** in the header and footer links to the [support site](https://support.appsthatmatter.uk), where customers ask ATM Assist or raise a ticket. The support site is part of Apps That Matter, not a separate product, so it isn't listed under Products. The support policy (best-effort terms, issue trackers, security reports) opens from **Support policy** beside Privacy and Disclaimer. The support email is atmenterprise23@gmail.com.
+- A privacy notice (`/privacy/`) and a website disclaimer (`/disclaimer/`), both covering the website and the support site.
 - Reusable ATM logo assets, favicons, and an Apple touch icon.
 
 ## Local development
@@ -83,7 +84,8 @@ Vite copies files from `public/` into the build output. Reference public assets 
 - **Brand assets:** update the relevant files in `public/`. The inline, square, and icon variants are selected by `src/components/Logo.tsx`.
 - **Scheduling:** update `bookingUrl` in `src/components/BookingDialog.tsx`. The current booking page is [Apps That Matter on Calendly](https://calendly.com/atmenterprise23/30min). The scheduler loads when a visitor opens the booking dialog; a direct link is available as a fallback.
 - **Contact and social links:** edit `src/App.tsx` for contact information and `src/components/SiteChrome.tsx` for footer profiles. The Discord invite is `discordUrl` in `src/components/Discord.tsx`.
-- **Privacy and disclaimer:** edit `src/LegalPage.tsx` and keep the privacy notice consistent with any changes to data collection or integrations.
+- **Support site and support email:** edit `src/contact.ts`. The support dialog is `src/components/LegalDialog.tsx`.
+- **Privacy and disclaimer:** edit `src/LegalPage.tsx` and keep the privacy notice consistent with any changes to data collection or integrations, including the support site's (`atm-support` and `atm-support-agent`).
 - **Page title, description, and favicons:** edit `index.html`.
 
 ### Publishing release notes

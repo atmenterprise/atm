@@ -11,6 +11,7 @@ import CookieConsent from './CookieConsent';
 import { analyticsConfigured } from '../analytics';
 import LegalDialog from './LegalDialog';
 import { disclaimerUrl, privacyUrl } from '../legalUrls';
+import { supportSiteUrl } from '../contact';
 import Logo from './Logo';
 import ProductsMenu from './ProductsMenu';
 import ProductIcon from './ProductIcon';
@@ -28,6 +29,7 @@ const links = [
   ['#capabilities', 'How we build'],
   ['#about', 'About us'],
   ['#community', 'Community'],
+  [supportSiteUrl, 'Support'],
 ] as const;
 
 const linkHref = (homePath: string, href: string) => href.startsWith('#') ? homePath + href : href;
@@ -161,7 +163,7 @@ export function SiteFooter({ homePath = '' }: { homePath?: string }) {
             <h2 className={footerHeading} id="footer-explore">Explore</h2>
             <a className={footerLink} href={productsUrl}>Products</a>
             <a className={footerLink} href={releasesUrl}>Release notes</a>
-            <button type="button" className={footerLink} aria-haspopup="dialog" onClick={() => setSupportOpen(true)}>Support</button>
+            <a className={footerLink} href={supportSiteUrl}>Support</a>
           </nav>
           <nav className="flex flex-col" aria-labelledby="footer-community">
             <h2 className={footerHeading} id="footer-community">Community</h2>
@@ -186,6 +188,7 @@ export function SiteFooter({ homePath = '' }: { homePath?: string }) {
           <nav className="flex flex-wrap items-center gap-x-5" aria-label="Website information">
             <a className={footerLink} href={privacyUrl}>Privacy</a>
             <a className={footerLink} href={disclaimerUrl}>Disclaimer</a>
+            <button type="button" className={footerLink} aria-haspopup="dialog" onClick={() => setSupportOpen(true)}>Support policy</button>
             {analyticsConfigured && <button type="button" className={footerLink} onClick={() => setConsentOpen(true)}>Cookie settings</button>}
           </nav>
           <a className={cn(footerLink, 'inline-flex items-center gap-1.5')} href="#main" onClick={event => {
