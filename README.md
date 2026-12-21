@@ -8,6 +8,7 @@ Apps That Matter is an independent product studio building AI-powered software. 
 - The Products page lists **OpenMarkdown by Apps That Matter**, **Koonj** and **LangBraid**.
 - A Koonj product page (`/koonj/`) with a product tour, features, transparent recall, AI/MCP, security and FAQ sections, plus a separate download page (`/koonj/download/`) with koonj CLI install instructions and links to the [Koonj documentation](https://koonj-docs.appsthatmatter.uk).
 - A LangBraid product page (`/langbraid/`) for the open-source Java AI agent framework, with an interactive agent anatomy and playground, code examples, a crash-and-resume demo, run records, providers, Maven and Gradle setup and FAQ. It links to the [LangBraid documentation](https://langbraid-docs.appsthatmatter.uk).
+- A blog (`/blog/`), linked from the top navigation, with short highlights, cover images and tags. Each post is a Markdown file that links to the full article on Substack, Tech Spaghetti or both.
 - A Calendly booking pop-up for 30-minute calls, alongside email enquiries.
 - A home-page Community section that invites visitors to the [Apps That Matter Discord](https://discord.gg/2BaYR5xCqf).
 - Footer icons for GitHub, LinkedIn, Discord and Substack, a Community column, and smaller links to Tech Spaghetti (WordPress) and DEV.
@@ -47,7 +48,7 @@ Use the URL printed by Vite. The configured base path is `/` for the GitHub Page
 
 ```text
 index.html                     Home page metadata (one entry HTML per route below)
-products/ releases/ openmarkdown/ koonj/ koonj/download/ langbraid/ privacy/ disclaimer/
+products/ releases/ blog/ openmarkdown/ koonj/ koonj/download/ langbraid/ privacy/ disclaimer/
                                Per-route entry HTML with page-specific metadata
 src/
   main.tsx                     Client entry: hydrates the prerendered page
@@ -57,16 +58,19 @@ src/
   KoonjPage.tsx                Koonj product and download pages (styles in koonj.css)
   LangBraidPage.tsx            LangBraid product page (styles in langbraid.css)
   LegalPage.tsx                Website privacy and disclaimer documents
+  BlogPage.tsx, blog.ts        Blog list and post pages, and the Markdown parser
   products.ts, legalUrls.ts    Product catalogue and shared URLs
   analytics.ts                 Consent-gated analytics
   index.css                    Site styles and responsive layouts
   components/                  Site chrome, dialogs, menus, search, logo
   components/ui/               Radix-based UI primitives
+blog_posts/                    Blog highlights, one Markdown file per post
 public/                        Static files copied as-is to the site root
   atm-logo*, favicon*          Logo variants and browser icons
+  blog/covers/                 Blog cover images
   koonj/, openmarkdown/, langbraid/
                                Product screenshots, diagrams, video and icons
-scripts/prerender.mjs          Injects prerendered HTML into dist/ after build
+scripts/prerender.mjs          Injects prerendered HTML into dist/ after build, and creates the blog post pages
 marketing/                     Launch posts and promo images (not deployed)
   brand/                       Social banners and cover images
   <product>/<date>-<topic>/    Material for each launch or release
@@ -105,6 +109,36 @@ Summary: One sentence under the title (optional).
 ```
 
 Push to `main` and the deploy workflow publishes it. The build fails with a clear message if a release has no valid `Date:` or the folder isn’t a known product, so a broken note never goes live.
+
+### Publishing a blog post
+
+Posts are short highlights that link to the full article. To add one:
+
+1. Save a 1200×630 cover image in `public/blog/covers/`.
+2. Create `blog_posts/<slug>.md`. The file name becomes the address, `/blog/<slug>/`.
+
+```md
+---
+title: "My post: a subtitle"
+date: 2026-12-21
+excerpt: One or two sentences for the card, search and social previews.
+cover: my-post.jpg
+coverAlt: What the cover image shows
+tags: [Generative AI, Open source]
+substack: https://appsthatmatter.substack.com/p/…
+techSpaghetti: https://tech-spaghetti.com/…
+---
+
+A short introduction.
+
+## Highlights
+
+- Bullets, numbered lists, `>` quotes, **bold**, `code` and [links](https://…) are supported.
+```
+
+Give at least one of `substack` and `techSpaghetti`. Keep each value on one line. Reuse existing tags where they fit, because a tag becomes a filter button on `/blog/` once two posts share it.
+
+Push to `main` and the deploy workflow publishes the post with its own page, social preview and sitemap entry. The build fails with a clear message if a field, link or cover image is missing.
 
 ## Deployment
 

@@ -1,6 +1,8 @@
 import { SubscriptionProvider } from './components/Subscription';
-import { koonjDownloadUrl, koonjUrl, langbraidUrl, openMarkdownUrl, products, productsUrl, releasesUrl, statusLabels, storageConnectorsUrl, type Product } from './products';
+import { blogUrl, koonjDownloadUrl, koonjUrl, langbraidUrl, openMarkdownUrl, products, productsUrl, releasesUrl, statusLabels, storageConnectorsUrl, type Product } from './products';
 import ReleasesPage from './ReleasesPage';
+import { BlogIndex, BlogPostPage } from './BlogPage';
+import { posts, type BlogPost } from './blog';
 import { latestRelease } from './releases';
 import ProductIcon from './components/ProductIcon';
 import { useEffect, useLayoutEffect, useState } from 'react';
@@ -228,16 +230,17 @@ function HeroArt() {
   </div>;
 }
 
-type Page = 'home' | 'products' | 'releases' | LegalDocument;
+type Page = 'home' | 'products' | 'releases' | 'blog' | LegalDocument;
 
 const sitePages = new Map<string, Page>([
   [productsUrl, 'products'],
   [releasesUrl, 'releases'],
+  [blogUrl, 'blog'],
   [privacyUrl, 'privacy'],
   [disclaimerUrl, 'disclaimer'],
 ]);
 
-function SitePage({ page }: { page: Page }) {
+function SitePage({ page, post }: { page: Page; post?: BlogPost }) {
   const isHome = page === 'home';
   const [bookingOpen, setBookingOpen] = useState(false);
   const [active, setActive] = useState('');
@@ -257,10 +260,11 @@ function SitePage({ page }: { page: Page }) {
       event.preventDefault();
       document.getElementById('main')?.focus();
     }}>Skip to content</a>
-    <SiteHeader homePath={homePath} active={active} onBook={() => setBookingOpen(true)} />
+    <SiteHeader homePath={homePath} active={page === 'blog' ? 'blog' : active} onBook={() => setBookingOpen(true)} />
     <main id="main" tabIndex={-1} className="outline-none">
       {(page === 'privacy' || page === 'disclaimer') && <LegalPage kind={page} />}
       {page === 'releases' && <ReleasesPage />}
+      {page === 'blog' && (post ? <BlogPostPage post={post} /> : <BlogIndex />)}
       {page === 'products' && (
         <div className={cn(shell, 'py-20 md:py-28')}>
           <div className="mb-14 text-center">
@@ -448,6 +452,8 @@ function RoutedPage({ path }: { path: string }) {
   if (path === koonjDownloadUrl) return <Koonj page="download" />;
   if (path === langbraidUrl) return <LangBraid />;
   if (path === storageConnectorsUrl) return <StorageConnectors />;
+  const post = posts.find(item => item.url === path);
+  if (post) return <SitePage page="blog" post={post} />;
   return <SitePage page={page} />;
 }
 

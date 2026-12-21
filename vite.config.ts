@@ -13,6 +13,7 @@ export default defineConfig(() => {
           openmarkdown: path.resolve(__dirname, 'openmarkdown/index.html'),
           products: path.resolve(__dirname, 'products/index.html'),
           releases: path.resolve(__dirname, 'releases/index.html'),
+          blog: path.resolve(__dirname, 'blog/index.html'),
           koonj: path.resolve(__dirname, 'koonj/index.html'),
           koonjDownload: path.resolve(__dirname, 'koonj/download/index.html'),
           langbraid: path.resolve(__dirname, 'langbraid/index.html'),

@@ -3,7 +3,8 @@ import { ChevronRight, Search } from 'lucide-react';
 import { Button } from './ui/button';
 import { Dialog, DialogContent, DialogTitle } from './ui/dialog';
 import { Tooltip } from './ui/tooltip';
-import { koonjDownloadUrl, koonjUrl, langbraidUrl, openMarkdownUrl, productsUrl, releasesUrl, storageConnectorsUrl } from '../products';
+import { posts } from '../blog';
+import { blogUrl, koonjDownloadUrl, koonjUrl, langbraidUrl, openMarkdownUrl, productsUrl, releasesUrl, storageConnectorsUrl } from '../products';
 
 const home = import.meta.env.BASE_URL;
 const entries = [
@@ -13,17 +14,20 @@ const entries = [
   { title: 'LangBraid', url: langbraidUrl, description: 'An open-source Java framework for AI agents that pause for approval, survive crashes and explain every step.', keywords: 'java llm ai agent framework tools approval human in the loop durable resume crash claude openai gemini ollama hugging face opentelemetry postgres testing open source langchain4j spring' },
   { title: 'Storage connectors', url: storageConnectorsUrl, description: 'Signed, installable Java storage connectors for Koonj and your own apps, with a public catalog.', keywords: 'storage connector catalog bundle plugin java spi s3 gcs google cloud azure blob adls sharepoint onedrive google drive databricks hdfs smb nas koonj signed open source' },
   { title: 'Release notes', url: releasesUrl, description: 'What’s new in Koonj, OpenMarkdown, LangBraid and storage connectors, with download links for every release.', keywords: 'releases changelog version update new download whats new improvements' },
+  { title: 'Blog', url: blogUrl, description: 'Highlights from our writing on AI, data and the products we build.', keywords: 'articles posts substack tech spaghetti writing news' },
   { title: 'Products', url: productsUrl, description: 'Browse all Apps That Matter products.', keywords: 'software tools' },
   { title: 'How we build', url: home + '#capabilities', description: 'The AI, data, and software foundations behind our products.', keywords: 'services analytics cloud development ai data engineering' },
   { title: 'About us', url: home + '#about', description: 'Meet the team behind Apps That Matter.', keywords: 'founder Rishu Shrivastava' },
   { title: 'Contact', url: home + '#contact', description: 'Book a call or email us about your project.', keywords: 'sales support meeting' },
 ];
+// Posts only show up once someone searches, so the browse list stays short.
+const postEntries = posts.map(post => ({ title: post.title, url: post.url, description: post.excerpt, keywords: `blog ${post.tags.join(' ')}` }));
 
 export default function SiteSearch({ onOpen }: { onOpen: () => void }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const terms = query.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-  const results = entries.filter(({ title, description, keywords }) => {
+  const results = (terms.length ? [...entries, ...postEntries] : entries).filter(({ title, description, keywords }) => {
     const text = `${title} ${description} ${keywords}`.toLocaleLowerCase();
     return terms.every(term => text.includes(term));
   });

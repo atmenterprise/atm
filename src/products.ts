@@ -6,6 +6,7 @@ export const koonjDownloadUrl = `${koonjUrl}download/`;
 export const langbraidUrl = `${base}langbraid/`;
 export const storageConnectorsUrl = `${base}storage-connectors/`;
 export const releasesUrl = `${base}releases/`;
+export const blogUrl = `${base}blog/`;
 
 export const statusLabels = { available: 'Available now', soon: 'Coming soon' } as const;
 export type ProductStatus = keyof typeof statusLabels;

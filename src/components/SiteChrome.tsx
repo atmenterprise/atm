@@ -15,14 +15,14 @@ import { supportSiteUrl } from '../contact';
 import Logo from './Logo';
 import ProductsMenu from './ProductsMenu';
 import ProductIcon from './ProductIcon';
-import { products, productsUrl, releasesUrl } from '../products';
+import { blogUrl, products, productsUrl, releasesUrl } from '../products';
 import SiteSearch from './SiteSearch';
 import { Button } from './ui/button';
 import { Dialog, DialogClose, DialogContent, DialogTitle } from './ui/dialog';
 import { Tooltip } from './ui/tooltip';
 import { cn } from '../lib/utils';
 
-const wordpressUrl = 'https://tech-spaghetti.com/';
+export const wordpressUrl = 'https://tech-spaghetti.com/';
 
 const links = [
   ['#/products', 'Products'],
@@ -30,12 +30,16 @@ const links = [
   ['#about', 'About us'],
   ['#community', 'Community'],
   [supportSiteUrl, 'Support'],
+  [blogUrl, 'Blog'],
 ] as const;
 
 const linkHref = (homePath: string, href: string) => href.startsWith('#') ? homePath + href : href;
-const isCurrent = (href: string, active: string) => href === `#${active}` ? 'location' as const : undefined;
+const isCurrent = (href: string, active: string) => {
+  if (href === blogUrl) return active === 'blog' ? 'page' as const : undefined;
+  return href === `#${active}` ? 'location' as const : undefined;
+};
 
-const navLink = 'rounded-full px-3 py-1.5 text-[13px] text-ink/75 transition-colors hover:text-ink aria-[current]:text-ink aria-[current]:font-medium';
+const navLink = 'whitespace-nowrap rounded-full px-2 py-1.5 xl:px-3 text-[13px] text-ink/75 transition-colors hover:text-ink aria-[current]:text-ink aria-[current]:font-medium';
 
 export function SiteHeader({ homePath = '', active = '', onBook }: {
   homePath?: string;
@@ -162,6 +166,7 @@ export function SiteFooter({ homePath = '' }: { homePath?: string }) {
           <nav className="flex flex-col" aria-labelledby="footer-explore">
             <h2 className={footerHeading} id="footer-explore">Explore</h2>
             <a className={footerLink} href={productsUrl}>Products</a>
+            <a className={footerLink} href={blogUrl}>Blog</a>
             <a className={footerLink} href={releasesUrl}>Release notes</a>
             <a className={footerLink} href={supportSiteUrl}>Support</a>
           </nav>
