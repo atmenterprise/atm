@@ -82,7 +82,7 @@ const showcases = [
     id: 'storage-connectors',
     tagline: 'One storage API. Every place your files live.',
     highlights: [
-      'Reach S3, Google Cloud, Azure, SharePoint, Google Drive, Databricks and HDFS',
+      '17 connectors and 60 presets, from S3, Azure and SharePoint to SFTP, Dropbox and tape',
       'Install signed bundles in Koonj, or add them to any Java app',
       'Every connector passes the same conformance kit',
     ],
@@ -90,7 +90,7 @@ const showcases = [
     image: `${storageConnectorsUrl}images/catalog.png`,
     imageWidth: 1920,
     imageHeight: 1320,
-    imageAlt: 'The storage connector catalog listing each connector with its versions, size, signer, SHA-256 and download',
+    imageAlt: 'The storage connector catalog, with a search for stores, groups such as cloud, network protocols and tape, and the stores new in 0.1.3',
     primary: { label: 'Browse the catalog', href: 'https://storage-connectors.appsthatmatter.uk/' },
     secondary: { label: 'Explore storage connectors', href: storageConnectorsUrl },
   },

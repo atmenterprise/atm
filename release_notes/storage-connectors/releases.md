@@ -17,6 +17,40 @@ Summary: One sentence shown under the title (optional).
 Push to main and the release appears on /releases/ automatically.
 -->
 
+## 0.1.3 — Eight new connectors, from SFTP to tape
+Date: 2026-12-23
+Download: [Connector catalog](https://storage-connectors.appsthatmatter.uk/)
+Download: [Release on GitHub](https://github.com/atmenterprise/storage-connectors/releases/tag/v0.1.3)
+Summary: Reach file servers without mounting them, three more document platforms, tape, and the parallel file systems behind big data and HPC.
+
+### New connectors
+- **`sftp`:** SFTP servers over SSH, with a pinned host key and symbolic-link stubs.
+- **`ftp`:** FTP servers over explicit or implicit TLS, or unencrypted.
+- **`webdav`:** WebDAV servers, with presets for Nextcloud and ownCloud.
+- **`smb-client`:** SMB 2 and 3 shares, without mounting them. Traffic is signed, and encrypted where the server offers it.
+- **`dropbox`:** Dropbox accounts and team folders, with uploads checked by content hash.
+- **`box`:** Box folders, with chunked, SHA-1-checked uploads.
+- **`egnyte`:** Egnyte domains, with chunked, SHA-512-checked uploads.
+- **`ltfs`:** Tape, mounted with LTFS, as an archive target.
+- All of them except `ltfs` can be an archive source and an archive target.
+
+### New presets
+- **`local`:** Amazon EFS, Amazon FSx for Lustre, Amazon FSx for NetApp ONTAP, Lustre, IBM Storage Scale (GPFS), BeeGFS, CephFS and GlusterFS.
+- **`smb`:** Amazon FSx for Windows File Server and Amazon FSx for NetApp ONTAP.
+- **`hdfs`:** HPE Ezmeral Data Fabric.
+
+## 0.1.2 — More S3-compatible stores
+Date: 2026-12-20
+Download: [Connector catalog](https://storage-connectors.appsthatmatter.uk/)
+Download: [Release on GitHub](https://github.com/atmenterprise/storage-connectors/releases/tag/v0.1.2)
+Summary: Fifteen new presets for the `s3` connector, Maven artifacts on Maven Central, and a new licence.
+
+- New `s3` presets for cloud stores: Google Cloud Storage (HMAC keys), Cloudflare R2, Backblaze B2, Wasabi, DigitalOcean Spaces, Oracle Cloud, IBM Cloud, Huawei Cloud OBS, Alibaba Cloud OSS and Tencent Cloud COS.
+- New `s3` presets for stores you run yourself: Ceph RGW and Red Hat ODF, NetApp StorageGRID, Dell ECS and ObjectScale, Hitachi HCP, and Cloudian HyperStore.
+- The `local`, `smb` and `hdfs` connectors report when each file was last read.
+- Maven artifacts are on Maven Central, so they need no extra repository or token.
+- The licence is now Apache 2.0.
+
 ## 0.1.1 — SharePoint, Google Drive, Databricks and HDFS
 Date: 2026-12-12
 Download: [Connector catalog](https://storage-connectors.appsthatmatter.uk/)

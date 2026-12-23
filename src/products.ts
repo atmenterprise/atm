@@ -46,7 +46,7 @@ export const products = [
     icon: `${storageConnectorsUrl}storage-connectors-mark.svg`,
     status: 'available' as ProductStatus,
     category: 'Storage connectors for Java and Koonj',
-    summary: 'Signed, installable Java connectors for disks, network shares, S3, Google Cloud, Azure, SharePoint, Google Drive, Databricks and HDFS, behind one small API.',
+    summary: 'Signed, installable Java connectors for disks, file servers, S3, Google Cloud, Azure, SharePoint, Google Drive, Dropbox, Box, Databricks, HDFS and tape, behind one small API.',
   },
 ] as const;
 
